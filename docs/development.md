@@ -33,3 +33,8 @@ Two limits stop a hung run:
 |---|---|---|
 | Per test | 30 seconds | `@Test(timeout = 30_000)` |
 | Whole `test` task | 2 minutes | `build.gradle` |
+
+## Continuous integration
+
+`.github/workflows/ci.yml` runs `./gradlew build` on JDK 21 for every pull request and every push to `master`. The job
+is stopped after 10 minutes. When it fails, the test reports are attached to the run.

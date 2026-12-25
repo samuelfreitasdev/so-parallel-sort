@@ -34,3 +34,8 @@ Dois limites interrompem uma execução travada:
 |---|---|---|
 | Por teste | 30 segundos | `@Test(timeout = 30_000)` |
 | Task `test` inteira | 2 minutos | `build.gradle` |
+
+## Integração contínua
+
+`.github/workflows/ci.yml` roda `./gradlew build` no JDK 21 em todo pull request e em todo push para a `master`. O job é
+interrompido após 10 minutos. Quando falha, os relatórios de teste ficam anexados à execução.

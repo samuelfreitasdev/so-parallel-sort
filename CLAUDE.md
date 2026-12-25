@@ -32,6 +32,8 @@ Kotlin 2.5.0 · JDK 21 · Gradle 9.9.4 (Groovy DSL) · JUnit 4.
 ./gradlew run     # lê input/arquivo0.txt ... arquivo9.txt
 ```
 
+O CI (`.github/workflows/ci.yml`) roda `./gradlew build` em pull requests e na `master`.
+
 ## Cuidados
 
 - Melhorias pendentes estão em [docs/optimizations.pt-BR.md](docs/optimizations.pt-BR.md). Não corrija fora do que foi
