@@ -14,6 +14,7 @@ As mudanças relevantes do projeto ficam aqui. O formato segue o
 
 ### Alterado
 
+- Código em estilo Kotlin atual e scripts de build em Kotlin DSL.
 - Gradle 9.9.4, Kotlin 2.5.0, JDK 21 e JUnit 4.13.2.
 - A ordenação usa a quantidade de threads pedida.
 - 10 arquivos de entrada lidos em paralelo, execuções com 1, 2, 4 ... 20 threads, saída em `output.txt`.

@@ -34,11 +34,9 @@ One difference remains: the assignment places the files in the program's directo
 
 ## Reading and writing
 
-- `DataReader` never closes its file.
 - An invalid or empty line ends the reader thread with an exception, and the program goes on with partial data.
-- The semaphore is taken once per number. Reading each file into its own list and joining them once reduces
-  contention, if the assignment's "shared list" rule still allows it.
-- `semaphore.acquire()` is inside `try`, so an interrupted acquire would release a permit it never got.
+- The lock is taken once per number. Reading each file into its own list and joining them once reduces contention, if
+  the assignment's "shared list" rule still allows it.
 
 ## Measuring
 

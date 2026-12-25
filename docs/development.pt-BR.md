@@ -33,7 +33,7 @@ Dois limites interrompem uma execução travada:
 | Limite | Valor | Onde |
 |---|---|---|
 | Por teste | 30 segundos | `@Test(timeout = 30_000)` |
-| Task `test` inteira | 2 minutos | `build.gradle` |
+| Task `test` inteira | 2 minutos | `build.gradle.kts` |
 
 ## Integração contínua
 

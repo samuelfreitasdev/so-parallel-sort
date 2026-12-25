@@ -12,7 +12,7 @@ O enunciado completo está no [README.pt-BR.md](README.pt-BR.md) e é a referên
 
 ## Stack
 
-Kotlin 2.5.0 · JDK 21 · Gradle 9.9.4 (Groovy DSL) · JUnit 4.
+Kotlin 2.5.0 · JDK 21 · Gradle 9.9.4 (Kotlin DSL) · JUnit 4.
 
 ## Pastas
 
@@ -22,7 +22,7 @@ Kotlin 2.5.0 · JDK 21 · Gradle 9.9.4 (Groovy DSL) · JUnit 4.
 | `AppDataGenerator.kt` | Gera os arquivos de `input/` |
 | `collection/LinkedList.kt` | Lista encadeada própria |
 | `collection/sort/ParallelMergeSort.kt` | Merge sort com `RecursiveTask` |
-| `data/` | `DataReader` (thread de leitura) e `DataWriter` |
+| `data/` | Extensões de leitura (`readInto`) e escrita (`writeTo`) |
 
 ## Comandos
 
@@ -40,6 +40,6 @@ O CI (`.github/workflows/ci.yml`) roda `./gradlew build` em pull requests e na `
   pedido.
 - A lista encadeada é requisito do enunciado: não a troque por array ou coleção da JDK sem o usuário pedir.
 - Toda execução de teste ou do programa deve ter limite de tempo. O teste usa `@Test(timeout = ...)` e a task `test`
-  tem `timeout` no `build.gradle`; mantenha os dois.
+  tem `timeout` no `build.gradle.kts`; mantenha os dois.
 - Documentação em par: `x.md` (inglês) e `x.pt-BR.md`, com as mesmas seções. Mude as duas.
 - Commits curtos, sem citar ferramentas de IA.

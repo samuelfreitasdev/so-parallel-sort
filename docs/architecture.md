@@ -7,19 +7,18 @@
 | Word | What it means |
 |---|---|
 | **Thread** | a line of execution; several can run at the same time on a processor with several cores |
-| **Semaphore** | a counter that limits how many threads use something at once |
+| **Lock** | lets only one thread at a time use something |
 | **Fork/Join** | a Java mechanism that splits a task into smaller ones and joins the results |
 | **Merge sort** | split the list in half, sort each half, merge them |
 
 ## Flow
 
-`App.main` runs the steps below for 1, 2, 4 ... 20 threads, and then prints a table of times.
+`main`, in `App.kt`, runs the steps below for 1, 2, 4 ... 20 threads, and then prints a table of times.
 
-1. **Read.** Ten `DataReader` threads, one per file from `input/arquivo0.txt` to `arquivo9.txt`, run at the same time
-   and push every number to the front of the same list, holding a one-permit semaphore. The program waits for all of
-   them.
+1. **Read.** Ten threads, one per file from `input/arquivo0.txt` to `arquivo9.txt`, run at the same time and push
+   every number to the front of the same list, holding a lock. The program waits for all of them.
 2. **Sort.** `ParallelMergeSort.sort` replaces the head of the list with the sorted one. Only this step is timed.
-3. **Write.** `DataWriter` writes one number per line to `output.txt`.
+3. **Write.** `writeTo` writes one number per line to `output.txt`.
 
 ## The sort
 

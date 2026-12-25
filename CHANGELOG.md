@@ -14,6 +14,7 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- Idiomatic Kotlin code and build scripts in the Kotlin DSL.
 - Gradle 9.9.4, Kotlin 2.5.0, JDK 21 and JUnit 4.13.2.
 - The sort uses the requested number of threads.
 - 10 input files read in parallel, runs with 1, 2, 4 ... 20 threads, output in `output.txt`.

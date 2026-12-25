@@ -32,7 +32,7 @@ Two limits stop a hung run:
 | Limit | Value | Where |
 |---|---|---|
 | Per test | 30 seconds | `@Test(timeout = 30_000)` |
-| Whole `test` task | 2 minutes | `build.gradle` |
+| Whole `test` task | 2 minutes | `build.gradle.kts` |
 
 ## Continuous integration
 

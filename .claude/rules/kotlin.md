@@ -1,7 +1,7 @@
 ---
 paths:
   - "src/**/*.kt"
-  - "*.gradle"
+  - "*.gradle.kts"
 ---
 
 # Kotlin e concorrência

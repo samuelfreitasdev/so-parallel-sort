@@ -34,11 +34,9 @@ Resta uma diferença: o enunciado coloca os arquivos no diretório do programa, 
 
 ## Leitura e escrita
 
-- `DataReader` nunca fecha o arquivo.
 - Uma linha inválida ou vazia encerra a thread de leitura com exceção, e o programa segue com dados parciais.
-- O semáforo é obtido uma vez por número. Ler cada arquivo em uma lista própria e juntá-las uma única vez reduz a
-  disputa, se a regra de "lista compartilhada" do enunciado ainda permitir.
-- `semaphore.acquire()` está dentro do `try`: se for interrompido, libera uma permissão que não obteve.
+- O lock é obtido uma vez por número. Ler cada arquivo em uma lista própria e juntá-las uma única vez reduz a disputa,
+  se a regra de "lista compartilhada" do enunciado ainda permitir.
 
 ## Medição
 
