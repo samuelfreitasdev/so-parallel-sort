@@ -46,7 +46,7 @@ One difference remains: the assignment places the files in the program's directo
 
 ## Tests
 
-- Cover reading and writing files.
+- Cover concurrent reading under load with larger files.
 
 ## Build and repository
 

@@ -2,7 +2,9 @@ package br.com.sf.so.trab01.collection.sort
 
 import br.com.sf.so.trab01.collection.LinkedList
 import java.util.concurrent.ForkJoinPool
+import java.util.concurrent.ForkJoinPool.ForkJoinWorkerThreadFactory
 import java.util.concurrent.RecursiveTask
+import java.util.concurrent.TimeUnit
 
 class ParallelMergeSort private constructor(
     private val head: LinkedList.Node?,
@@ -33,20 +35,28 @@ class ParallelMergeSort private constructor(
         private const val PIECES_PER_THREAD = 4
 
         /** Sorts [list] using at most [threads] threads. Values below 1 are treated as 1. */
-        fun sort(list: LinkedList, threads: Int) {
+        fun sort(list: LinkedList, threads: Int) =
+            sort(list, threads, ForkJoinPool.defaultForkJoinWorkerThreadFactory)
+
+        internal fun sort(list: LinkedList, threads: Int, factory: ForkJoinWorkerThreadFactory) {
             if (threads <= 1) {
                 list.head = sortSequentially(list.head, list.size)
                 return
             }
 
             val threshold = maxOf(list.size / (threads * PIECES_PER_THREAD), MIN_PIECE)
-            val pool = ForkJoinPool(threads)
+            val pool = newPool(threads, factory)
             try {
                 list.head = pool.invoke(ParallelMergeSort(list.head, list.size, threshold))
             } finally {
                 pool.shutdown()
             }
         }
+
+        // The maximum size makes [threads] a hard limit: the pool never adds spare threads while tasks wait in join
+        private fun newPool(threads: Int, factory: ForkJoinWorkerThreadFactory) = ForkJoinPool(
+            threads, factory, null, false, threads, threads, 1, { true }, 60, TimeUnit.SECONDS
+        )
 
         // Recursion depth is log2(length), so it does not overflow the stack
         private fun sortSequentially(head: LinkedList.Node?, length: Int): LinkedList.Node? {

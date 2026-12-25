@@ -24,15 +24,22 @@ arquivo ausente encerra o programa com `FileNotFoundException`.
 
 ## Testes
 
-`ParallelMergeSortTest` confere se o resultado tem os mesmos números da entrada, em ordem: todos os valores de 0 a 20
-threads, uma lista de 1.000.000 de números e listas vazia, pequenas e com valores repetidos. Os dados aleatórios usam
-semente fixa.
+| Teste | Tipo | O que confere |
+|---|---|---|
+| `LinkedListTest` | unitário | inserção, tamanho e iteração |
+| `ParallelMergeSortTest` | unitário | mesmos números, em ordem, de 0 a 20 threads, incluindo 1.000.000 de números |
+| `DataReaderTest`, `DataWriterTest` | unitário | leitura, escrita e linhas inválidas |
+| `AppDataGeneratorTest` | unitário | arquivos e quantidade de números gerados |
+| `AppIntegrationTest` | integração | dos arquivos gerados à saída ordenada, e arquivo de entrada ausente |
+| `OperatingSystemConceptsTest` | conceitos | exclusão mútua, condição de corrida evitada pelo lock, `join` e limite do pool de threads |
+
+Os testes gravam apenas em pastas temporárias.
 
 Dois limites interrompem uma execução travada:
 
 | Limite | Valor | Onde |
 |---|---|---|
-| Por teste | 30 segundos | `@Test(timeout = 30_000)` |
+| Por teste | 5 a 30 segundos | `@Test(timeout = ...)` |
 | Task `test` inteira | 2 minutos | `build.gradle.kts` |
 
 ## Integração contínua

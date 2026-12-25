@@ -14,12 +14,14 @@ const val FILES_NUMBER = 10
 /** 1, 2, 4 ... 20, as the assignment asks. */
 private val THREAD_COUNTS = listOf(1) + (2..20 step 2)
 
-fun inputFile(index: Int) = File("input/arquivo$index.txt")
+val INPUT_DIR = File("input")
+
+fun inputFile(index: Int, directory: File = INPUT_DIR) = File(directory, "arquivo$index.txt")
 
 fun main() {
     println("Starting...")
 
-    val report = THREAD_COUNTS.associateWith(::run)
+    val report = THREAD_COUNTS.associateWith { run(it) }
 
     println("REPORT\n")
     println("%10s | %s ".format("Threads", "Duration"))
@@ -27,13 +29,13 @@ fun main() {
 }
 
 /** Reads, sorts and writes the numbers, returning the sorting time in milliseconds. */
-private fun run(threads: Int): Long {
+internal fun run(threads: Int, inputDir: File = INPUT_DIR, output: File = File("output.txt")): Long {
     println("================================")
     println("Using $threads on sort thread pool")
     println()
 
     println("Reading files.")
-    val list = readFiles()
+    val list = readFiles(inputDir)
     println("Read ${list.size} numbers")
 
     println("Starting list sort")
@@ -41,7 +43,7 @@ private fun run(threads: Int): Long {
     println("The sorting takes $millis Milliseconds.")
 
     println("Writing sorted numbers in a file")
-    list.writeTo(File("output.txt"))
+    list.writeTo(output)
 
     println("================================")
     println()
@@ -50,12 +52,12 @@ private fun run(threads: Int): Long {
 }
 
 /** Reads every input file into the same list, one thread per file. */
-private fun readFiles(): LinkedList {
+internal fun readFiles(directory: File = INPUT_DIR): LinkedList {
     val list = LinkedList()
     val lock = ReentrantLock()
 
     // Opened before the threads start, so a missing file stops the program
-    val readers = List(FILES_NUMBER) { inputFile(it).bufferedReader() }
+    val readers = List(FILES_NUMBER) { inputFile(it, directory).bufferedReader() }
     readers.map { thread { it.readInto(list, lock) } }.forEach { it.join() }
 
     return list
