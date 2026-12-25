@@ -24,14 +24,22 @@ file stops the program with `FileNotFoundException`.
 
 ## Tests
 
-`ParallelMergeSortTest` checks that the result has the same numbers as the input, in order: every value from 0 to 20
-threads, a list of 1,000,000 numbers, and empty, tiny and repeated-value lists. The random data uses a fixed seed.
+| Test | Kind | What it checks |
+|---|---|---|
+| `LinkedListTest` | unit | insertion, size and iteration |
+| `ParallelMergeSortTest` | unit | same numbers, in order, from 0 to 20 threads, including 1,000,000 numbers |
+| `DataReaderTest`, `DataWriterTest` | unit | reading, writing and invalid lines |
+| `AppDataGeneratorTest` | unit | files and amount of numbers generated |
+| `AppIntegrationTest` | integration | generated files to sorted output, and a missing input file |
+| `OperatingSystemConceptsTest` | concepts | mutual exclusion, race condition avoided by the lock, `join` and the thread pool limit |
+
+The tests write only to temporary folders.
 
 Two limits stop a hung run:
 
 | Limit | Value | Where |
 |---|---|---|
-| Per test | 30 seconds | `@Test(timeout = 30_000)` |
+| Per test | 5 to 30 seconds | `@Test(timeout = ...)` |
 | Whole `test` task | 2 minutes | `build.gradle.kts` |
 
 ## Continuous integration

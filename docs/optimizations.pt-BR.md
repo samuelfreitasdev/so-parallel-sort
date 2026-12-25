@@ -46,7 +46,7 @@ Resta uma diferença: o enunciado coloca os arquivos no diretório do programa, 
 
 ## Testes
 
-- Cobrir a leitura e a escrita de arquivos.
+- Cobrir a leitura concorrente sob carga, com arquivos maiores.
 
 ## Build e repositório
 
