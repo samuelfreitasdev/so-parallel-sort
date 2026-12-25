@@ -1,104 +1,94 @@
 package br.com.sf.so.trab01.collection.sort
 
 import br.com.sf.so.trab01.collection.LinkedList
+import java.util.concurrent.ForkJoinPool
 import java.util.concurrent.RecursiveTask
 
-class ParallelMergeSort(
-    private val node: LinkedList.Node?,
-    private val availableThreads: Int
+class ParallelMergeSort private constructor(
+    private val head: LinkedList.Node?,
+    private val length: Int,
+    private val sequentialThreshold: Int
 ) : RecursiveTask<LinkedList.Node?>() {
 
     override fun compute(): LinkedList.Node? {
-        if (availableThreads <= 1) {
-            return sort(node)
-        } else {
-            if (node?.next == null) {
-                return node
-            }
-
-            // get the middle of the list
-            val middle = getMiddle(node)
-            val nextOfMiddle = middle!!.next
-
-            // set the next of middle node to null
-            middle.next = null
-
-            val left = ParallelMergeSort(node, availableThreads - 1)
-            val right = ParallelMergeSort(nextOfMiddle, availableThreads - 1)
-
-            left.fork()
-
-            return merge(left.join(), right.compute())
-        }
-    }
-
-    private fun sort(head: LinkedList.Node?): LinkedList.Node? {
-        // Base case : if head is null
-        if (head?.next == null) {
-            return head
+        if (length <= sequentialThreshold) {
+            return sortSequentially(head, length)
         }
 
-        // get the middle of the list
-        val middle = getMiddle(head)
-        val nextOfMiddle = middle!!.next
+        val half = length / 2
+        val secondHalf = splitAfter(head!!, half)
 
-        // set the next of middle node to null
-        middle.next = null
+        val left = ParallelMergeSort(head, half, sequentialThreshold)
+        left.fork()
+        val right = ParallelMergeSort(secondHalf, length - half, sequentialThreshold).compute()
 
-        // Apply mergeSort on left list
-        val left = sort(head)
-
-        // Apply mergeSort on right list
-        val right = sort(nextOfMiddle)
-
-        // Merge the left and right lists
-        return merge(left, right)
-    }
-
-    private fun merge(left: LinkedList.Node?, right: LinkedList.Node?): LinkedList.Node? {
-        val result: LinkedList.Node?
-        /* Base cases */
-        if (left == null)
-            return right
-        if (right == null)
-            return left
-
-        /* Pick either left or right, and recur */
-        if (left.value <= right.value) {
-            result = left
-            result.next = merge(left.next, right)
-        } else {
-            result = right
-            result.next = merge(left, right.next)
-        }
-        return result
-    }
-
-    // Utility function to get the middle of the linked list
-    private fun getMiddle(h: LinkedList.Node?): LinkedList.Node? {
-        // Base case
-        if (h == null)
-            return h
-
-        var slow = h
-        var fast = h.next
-
-        // Move fastptr by two and slow ptr by one
-        // Finally slowptr will point to middle node
-        while (fast != null) {
-            fast = fast.next
-            if (fast != null) {
-                slow = slow!!.next
-                fast = fast.next
-            }
-        }
-        return slow
+        return merge(left.join(), right)
     }
 
     companion object {
-        fun sort(list: LinkedList, availableThreads: Int) {
-            list.head = ParallelMergeSort(list.head, availableThreads).compute()
+        /** Below this size, creating more tasks costs more than it saves. */
+        private const val MIN_PIECE = 1024
+
+        /** More pieces than threads, so an idle thread can take work from a busy one. */
+        private const val PIECES_PER_THREAD = 4
+
+        /** Sorts [list] using at most [threads] threads. Values below 1 are treated as 1. */
+        fun sort(list: LinkedList, threads: Int) {
+            if (threads <= 1) {
+                list.head = sortSequentially(list.head, list.size)
+                return
+            }
+
+            val threshold = maxOf(list.size / (threads * PIECES_PER_THREAD), MIN_PIECE)
+            val pool = ForkJoinPool(threads)
+            try {
+                list.head = pool.invoke(ParallelMergeSort(list.head, list.size, threshold))
+            } finally {
+                pool.shutdown()
+            }
+        }
+
+        // Recursion depth is log2(length), so it does not overflow the stack
+        private fun sortSequentially(head: LinkedList.Node?, length: Int): LinkedList.Node? {
+            if (length <= 1) {
+                return head
+            }
+
+            val half = length / 2
+            val secondHalf = splitAfter(head!!, half)
+
+            return merge(sortSequentially(head, half), sortSequentially(secondHalf, length - half))
+        }
+
+        /** Cuts the list after [count] nodes and returns the head of the rest. */
+        private fun splitAfter(head: LinkedList.Node, count: Int): LinkedList.Node? {
+            var last = head
+            repeat(count - 1) { last = last.next!! }
+            val rest = last.next
+            last.next = null
+            return rest
+        }
+
+        private fun merge(left: LinkedList.Node?, right: LinkedList.Node?): LinkedList.Node? {
+            val start = LinkedList.Node(0)
+            var tail = start
+            var a = left
+            var b = right
+
+            while (a != null && b != null) {
+                if (a.value <= b.value) {
+                    tail.next = a
+                    tail = a
+                    a = a.next
+                } else {
+                    tail.next = b
+                    tail = b
+                    b = b.next
+                }
+            }
+            tail.next = a ?: b
+
+            return start.next
         }
     }
-
 }

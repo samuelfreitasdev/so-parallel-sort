@@ -1,0 +1,59 @@
+[English](README.md) | **Português**
+
+# Ordenação paralela de uma lista encadeada
+
+Trabalho de Sistemas Operacionais: ler inteiros de vários arquivos para uma lista encadeada, ordená-la em paralelo,
+medir o tempo da ordenação com diferentes quantidades de threads e gravar o resultado em um arquivo. Feito em Kotlin.
+
+## Documentação
+
+- [Arquitetura](docs/architecture.pt-BR.md): como o programa funciona
+- [Desenvolvimento](docs/development.pt-BR.md): requisitos, comandos e testes
+- [Otimizações](docs/optimizations.pt-BR.md): o que foi corrigido e o que está pendente, com medições
+
+## Início rápido
+
+Precisa do JDK 21. Veja [Desenvolvimento](docs/development.pt-BR.md).
+
+```bash
+mkdir -p input && for i in $(seq 0 9); do jot -r 1000 0 999999 > input/arquivo$i.txt; done
+```
+
+```bash
+./gradlew run
+```
+
+O `jot` vem com o macOS. Os números ordenados são gravados em `output.txt`.
+
+## O enunciado
+
+### Descrição do problema
+
+Ler números inteiros de vários arquivos, adicioná-los em uma lista encadeada na memória, ordená-la e escrever a lista
+em um arquivo. O objetivo é usar paralelismo sempre que possível para diminuir o tempo de execução.
+
+### Entrada
+
+10 arquivos com inteiros gerados aleatoriamente, cada um com no mínimo mil; depois, repetir com 5 mil e 10 mil. Todos
+os arquivos têm a mesma quantidade de inteiros. São nomeados `arquivo0.txt` ... `arquivo9.txt` e devem estar no
+diretório do programa.
+
+### Primeira etapa: leitura
+
+Criar 10 threads, uma para cada arquivo. Cada uma lê os inteiros do seu arquivo e os adiciona na mesma lista
+encadeada, então o acesso à lista deve ser controlado. Os números são gerados sem ordenação e a inserção na lista não
+deve ser ordenada.
+
+### Segunda etapa: ordenação
+
+O programa recebe a quantidade de threads e ordena a lista encadeada em paralelo, com qualquer algoritmo. Nem sempre o
+melhor algoritmo serial é o melhor paralelo. Ao final, a lista deve estar ordenada na memória.
+
+### Terceira etapa: análise de desempenho
+
+Ordenar toda a lista com uma thread, depois com duas, e seguir aumentando de 2 em 2 até 20 threads.
+
+### Saída
+
+Escrever a lista ordenada em `output.txt`; o tamanho dele deve ser a soma dos tamanhos das entradas. Informar o tempo
+total de ordenação de cada execução, desconsiderando leitura e escrita dos arquivos.

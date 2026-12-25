@@ -1,82 +1,58 @@
-# Trabalho de Sistemas Operacionais
-##  Ordenação paralela de uma lista encadeada.
+**English** | [Português](README.pt-BR.md)
 
-### Ambiente de Desenvolvimento
+# Parallel sort of a linked list
 
-- S.O. Máquina MACOS High Sierra 10.13.6
-- Java 1.8
-- IDE Intellij
+Operating Systems course assignment: read integers from several files into a linked list, sort it in parallel, measure
+the sorting time for different thread counts and write the result to a file. Written in Kotlin.
 
-### Descrição do problema
+## Documentation
 
-Neste trabalho, o aluno terá que ler números inteiros de vários
-arquivos, adicioná-los em uma lista encadeada na memória, ordená-la e
-por último escrever a lista em um arquivo. O objetivo é usar
-paralelismo sempre que possível para diminuir o tempo de execução.
+- [Architecture](docs/architecture.md): how the program works
+- [Development](docs/development.md): requirements, commands and tests
+- [Optimizations](docs/optimizations.md): what was fixed and what is still pending, with measurements
 
-##### Entrada do programa:
+## Quick start
 
-A entrada fornecida ao programa serão 10 arquivos contendo
-listas de inteiros gerados randomicamente. Cada arquivo de ter, no
-mínimo 1mil inteiros. Depois, altere a quantidade de números para 5mil
-inteiros e 10mil inteiros.
+Requires JDK 21. See [Development](docs/development.md).
 
-Os 10 arquivos terão todos a mesma quantidade de inteiros. Serão
-nomeados da seguinte forma: arquivo0.txt, arquivo1.txt, ... ,
-arquivo9.txt. Eles devem estar no mesmo diretório do programa.
+```bash
+mkdir -p input && for i in $(seq 0 9); do jot -r 1000 0 999999 > input/arquivo$i.txt; done
+```
 
-##### Primeira Etapa - Leitura dos Arquivos:
+```bash
+./gradlew run
+```
 
-O programa deve criar 10 threads, um para cada arquivo. Cada thread
-deve ler os inteiros do arquivo e adicioná-los na lista encadeada. A
-lista é a mesma para todos os threads. Os threads irão concorrer pelo
-acesso à lista, isso deve ser controlado.
+`jot` comes with macOS. The sorted numbers are written to `output.txt`.
 
-Obs 1. Os números devem ser gerados ser nenhum tipo de ordenação e a
-inserção na lista completa não deve ser ordenada.
+## The assignment
 
-##### Segunda Etapa - Ordenação:
+### Problem
 
-O programa deve receber como entrada a quantidade de threads que será
-utilizada. Ele então fazer a ordenação da lista
-encadeada em paralelo. Pode ser usado qualquer algoritmo de ordenação.
-Lembrem-se que nem sempre o melhor algoritmo serial será o melhor
-paralelo. Ao final dessa etapa, a lista encadeada deve estar ordenada
-na memória.
+Read integers from several files, add them to a linked list in memory, sort it and write the list to a file. Use
+parallelism wherever possible to reduce the execution time.
 
-##### Terceira Etapa - Análise de Desempenho da Ordenação
-O programa deve começar utilizando apenas uma thread e ordenar toda a
-lista. A seguir, executar novamente o problema agora com duas threads.
-Repita essa operação, aumentando de 2 em 2 threads, a quantidade de
-threads de ordenação. O valor máximo da quantidade de Threads deve ser 20.
+### Input
 
-##### Saída do programa:
+10 files with randomly generated integers, each with at least 1,000 of them; then repeat with 5,000 and 10,000. All
+files have the same amount of numbers. They are named `arquivo0.txt` ... `arquivo9.txt` and must be in the program's
+directory.
 
-Com a lista ordenada, o programa deve escrevê-la em um arquivo chamado
-chamado output.txt. Em teoria, o tamanho de output.txt deve
-ser o somatório do tamanhos dos arquivos de entrada.
+### Step 1: reading
 
-Obs 2. Para as etapas 2 e 3, em todas as execuções, seu programa deve
-calcular o tempo total de ordenação. Desconsidere os tempos de leitura
-dos arquivos na fase de entrada do programa, e também os tempos de
-escrita no arquivo na fase de saída do programa. Seu programa deve
-calcular apenas o tempo de ordenação, considerando as diferentes
-quantidades de threads a serem utilizadas.
+Create 10 threads, one per file. Each reads its file and adds the numbers to the same linked list, so access to the
+list must be controlled. The numbers are generated unsorted, and the insertion must not sort them.
 
-### Execução 
+### Step 2: sorting
 
-#### Requisitos
+The program receives the number of threads to use and sorts the linked list in parallel, with any algorithm. The best
+serial algorithm is not always the best parallel one. At the end the list is sorted in memory.
 
-- JDK 1.8
-- Gradle
+### Step 3: performance analysis
 
-#### Instruções para Execução
+Sort the whole list with one thread, then with two, then keep adding two threads at a time, up to 20.
 
-Adicionar uma lista de arquivos na pasta `./input` com os valores que serão
- utilizados para popular a lista encadeada. O Formato do arquivo deverá ser de um valor por linha.
- 
-O build pode ser feito com o commando ``./gradlew build``.
-A execução é feita com o comando ``./gradlew run``.
+### Output
 
-Após a execução será criado um arquivo ``./output.txt`` com os valores ordenados.
-
+Write the sorted list to `output.txt`; its size should be the sum of the input sizes. Report the total sorting time of
+every run, ignoring the time spent reading and writing files.
