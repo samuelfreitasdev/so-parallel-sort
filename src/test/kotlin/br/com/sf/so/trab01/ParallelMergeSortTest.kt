@@ -44,7 +44,7 @@ internal class ParallelMergeSortTest {
 
         ParallelMergeSort.sort(list, threads)
 
-        val result = generateSequence(list.head) { it.next }.map { it.value }.toList().toIntArray()
+        val result = list.values().toList().toIntArray()
         assertArrayEquals("threads=$threads", values.sortedArray(), result)
     }
 }
