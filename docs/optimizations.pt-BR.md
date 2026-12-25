@@ -52,7 +52,7 @@ Resta uma diferença: o enunciado coloca os arquivos no diretório do programa, 
 
 ## Build e repositório
 
-- Ignorar `output.tx` / `output.txt` no Git e remover os arquivos soltos `.idea/$CACHE_FILE$` e
+- Remover os arquivos soltos `.idea/$CACHE_FILE$` e
   `.idea/$PRODUCT_WORKSPACE_FILE$`.
 
 ## Ordem sugerida

@@ -1,0 +1,23 @@
+**English** | [Português](CHANGELOG.pt-BR.md)
+
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [Unreleased]
+
+### Added
+
+- Documentation in English and Portuguese, instructions for AI agents and community files.
+- CI on GitHub Actions and test timeouts.
+
+### Changed
+
+- Gradle 9.9.4, Kotlin 2.5.0, JDK 21 and JUnit 4.13.2.
+- The sort uses the requested number of threads.
+- 10 input files read in parallel, runs with 1, 2, 4 ... 20 threads, output in `output.txt`.
+
+### Fixed
+
+- `StackOverflowError` when sorting large lists.

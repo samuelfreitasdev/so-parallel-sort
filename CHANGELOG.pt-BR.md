@@ -1,0 +1,23 @@
+[English](CHANGELOG.md) | **Português**
+
+# Histórico de mudanças
+
+As mudanças relevantes do projeto ficam aqui. O formato segue o
+[Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
+
+## [Não lançado]
+
+### Adicionado
+
+- Documentação em inglês e português, instruções para agentes de IA e arquivos da comunidade.
+- CI no GitHub Actions e timeouts nos testes.
+
+### Alterado
+
+- Gradle 9.9.4, Kotlin 2.5.0, JDK 21 e JUnit 4.13.2.
+- A ordenação usa a quantidade de threads pedida.
+- 10 arquivos de entrada lidos em paralelo, execuções com 1, 2, 4 ... 20 threads, saída em `output.txt`.
+
+### Corrigido
+
+- `StackOverflowError` ao ordenar listas grandes.
