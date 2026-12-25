@@ -32,7 +32,7 @@ public class App {
         println("The sorting takes $timeElapsed Milliseconds.")
 
         println("Writing sorted numbers in a file")
-        DataWriter("output.tx", list).write()
+        DataWriter("output.txt", list).write()
 
         println("================================")
         println()
@@ -41,15 +41,16 @@ public class App {
     }
 
     private fun readFiles() {
-        for (i in 0..FILES_NUMBER) {
-            val thread = DataReader("input/arquivo$i.txt", list, semaphore)
-            thread.start()
-            thread.join()
-        }
+        val readers = (0 until FILES_NUMBER).map { DataReader("input/arquivo$it.txt", list, semaphore) }
+        readers.forEach { it.start() }
+        readers.forEach { it.join() }
     }
 
     companion object {
         const val FILES_NUMBER = 10
+
+        /** 1, 2, 4 ... 20, as the assignment asks. */
+        private val THREAD_COUNTS = listOf(1) + (2..20 step 2)
 
         @JvmStatic
         fun main(args: Array<String>) {
@@ -64,7 +65,7 @@ public class App {
 //            }
 
             val reportData = ArrayList<Pair<Int, Long>>()
-            for (availableThreads in 0..20) {
+            for (availableThreads in THREAD_COUNTS) {
                 reportData.add(Pair(availableThreads, App().run(availableThreads)))
             }
 

@@ -9,7 +9,7 @@ class AppDataGenerator {
 
     fun generate(entriesAmount: Int) {
         println("Generating data...")
-        for (i in 0..10) {
+        for (i in 0 until App.FILES_NUMBER) {
             buildData(i, entriesAmount)
         }
         println("Finished.")
@@ -28,7 +28,7 @@ class AppDataGenerator {
         val fileWriter = FileWriter(filename)
         val bufferWriter = BufferedWriter(fileWriter)
 
-        for (i in 0..entriesAmount) {
+        repeat(entriesAmount) {
             val number = Random.nextInt(0, 1_000_000)
             bufferWriter.write(number.toString())
             bufferWriter.newLine()
