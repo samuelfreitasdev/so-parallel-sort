@@ -2,6 +2,9 @@
 
 # Parallel sort of a linked list
 
+[![CI](https://github.com/samuelfreitasdev/so-parallel-sort/actions/workflows/ci.yml/badge.svg)](https://github.com/samuelfreitasdev/so-parallel-sort/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Operating Systems course assignment: read integers from several files into a linked list, sort it in parallel, measure
 the sorting time for different thread counts and write the result to a file. Written in Kotlin.
 
@@ -56,3 +59,12 @@ Sort the whole list with one thread, then with two, then keep adding two threads
 
 Write the sorted list to `output.txt`; its size should be the sum of the input sizes. Report the total sorting time of
 every run, ignoring the time spent reading and writing files.
+
+## Contributing
+
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md), the [Code of Conduct](CODE_OF_CONDUCT.md) and the
+[Security Policy](SECURITY.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+
+## License
+
+Released under the [MIT License](LICENSE).

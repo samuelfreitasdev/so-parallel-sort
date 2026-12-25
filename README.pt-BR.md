@@ -2,6 +2,9 @@
 
 # Ordenação paralela de uma lista encadeada
 
+[![CI](https://github.com/samuelfreitasdev/so-parallel-sort/actions/workflows/ci.yml/badge.svg)](https://github.com/samuelfreitasdev/so-parallel-sort/actions/workflows/ci.yml)
+[![Licença: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Trabalho de Sistemas Operacionais: ler inteiros de vários arquivos para uma lista encadeada, ordená-la em paralelo,
 medir o tempo da ordenação com diferentes quantidades de threads e gravar o resultado em um arquivo. Feito em Kotlin.
 
@@ -57,3 +60,13 @@ Ordenar toda a lista com uma thread, depois com duas, e seguir aumentando de 2 e
 
 Escrever a lista ordenada em `output.txt`; o tamanho dele deve ser a soma dos tamanhos das entradas. Informar o tempo
 total de ordenação de cada execução, desconsiderando leitura e escrita dos arquivos.
+
+## Contribuindo
+
+Contribuições são bem-vindas: veja [CONTRIBUTING.pt-BR.md](CONTRIBUTING.pt-BR.md), o
+[Código de Conduta](CODE_OF_CONDUCT.pt-BR.md) e a [Política de Segurança](SECURITY.pt-BR.md). As mudanças estão no
+[CHANGELOG](CHANGELOG.pt-BR.md).
+
+## Licença
+
+Publicado sob a [Licença MIT](LICENSE).

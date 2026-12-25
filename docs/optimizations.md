@@ -52,7 +52,7 @@ One difference remains: the assignment places the files in the program's directo
 
 ## Build and repository
 
-- Ignore `output.tx` / `output.txt` in Git and remove the junk files `.idea/$CACHE_FILE$` and
+- Remove the junk files `.idea/$CACHE_FILE$` and
   `.idea/$PRODUCT_WORKSPACE_FILE$`.
 
 ## Suggested order
