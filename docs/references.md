@@ -1,0 +1,32 @@
+**English** | [Português](references.pt-BR.md)
+
+# References and bibliography
+
+## Operating systems and concurrency
+
+- Silberschatz, A.; Galvin, P. B.; Gagne, G. *Operating System Concepts*. 10th ed. Wiley, 2018. Threads (ch. 4),
+  synchronization (ch. 6 and 7) and deadlocks (ch. 8). <https://www.os-book.com/OS10/>
+- Tanenbaum, A. S.; Bos, H. *Modern Operating Systems*. 4th ed. Pearson, 2014. Processes and threads (ch. 2).
+- Arpaci-Dusseau, R. H.; Arpaci-Dusseau, A. C. *Operating Systems: Three Easy Pieces*. Concurrency part. Free online.
+  <https://pages.cs.wisc.edu/~remzi/OSTEP/>
+- Herlihy, M.; Shavit, N. *The Art of Multiprocessor Programming*. Morgan Kaufmann, 2008.
+
+## Java and the JVM
+
+- Goetz, B. et al. *Java Concurrency in Practice*. Addison-Wesley, 2006. <https://jcip.net/>
+- Lea, D. *A Java Fork/Join Framework*. ACM Java Grande, 2000. <https://gee.cs.oswego.edu/dl/papers/fj.pdf>
+- *The Java Language Specification, Java SE 21*, chapter 17: Threads and Locks.
+  <https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html>
+- `ForkJoinPool`:
+  <https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ForkJoinPool.html>
+- `ReentrantLock`:
+  <https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html>
+
+## Algorithms
+
+- Cormen, T. H.; Leiserson, C. E.; Rivest, R. L.; Stein, C. *Introduction to Algorithms*. 4th ed. MIT Press, 2022.
+  Merge sort and parallel algorithms. <https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/>
+- Blumofe, R. D.; Leiserson, C. E. Scheduling multithreaded computations by work stealing. *Journal of the ACM*,
+  46(5), 1999. <https://doi.org/10.1145/324133.324234>
+- Amdahl, G. M. Validity of the single processor approach to achieving large scale computing capabilities.
+  *AFIPS Spring Joint Computer Conference*, 1967. <https://doi.org/10.1145/1465482.1465560>

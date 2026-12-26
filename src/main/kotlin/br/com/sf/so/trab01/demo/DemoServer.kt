@@ -2,16 +2,26 @@ package br.com.sf.so.trab01.demo
 
 import com.sun.net.httpserver.HttpExchange
 import com.sun.net.httpserver.HttpServer
+import java.io.File
 import java.net.InetAddress
 import java.net.InetSocketAddress
 
 private const val DEFAULT_PORT = 8765
-private val BENCHMARK_SIZES = setOf(10_000, 100_000, 1_000_000)
+private val FIGURES = File("docs/images")
 
 /** Serves the demo page, only to this computer. Requests are handled one at a time, so timings do not overlap. */
 fun startDemoServer(port: Int): HttpServer {
     val server = HttpServer.create(InetSocketAddress(InetAddress.getLoopbackAddress(), port), 0)
 
+    // The figures are the same files the docs use
+    server.createContext("/images/") { exchange ->
+        val file = File(FIGURES, exchange.requestURI.path.substringAfterLast('/'))
+        if (file.extension == "svg" && file.isFile) {
+            exchange.reply(200, "image/svg+xml", file.readText())
+        } else {
+            exchange.reply(404, "text/plain", "not found")
+        }
+    }
     server.createContext("/") { exchange ->
         if (exchange.requestURI.path != "/") {
             exchange.reply(404, "text/plain", "not found")
@@ -31,8 +41,7 @@ fun startDemoServer(port: Int): HttpServer {
     }
     server.createContext("/api/benchmark") { exchange ->
         val size = exchange.query()["size"]?.toIntOrNull()?.takeIf { it in BENCHMARK_SIZES } ?: 100_000
-        val rows = benchmark(size).joinToString(",") { (threads, millis) -> """{"threads":$threads,"millis":$millis}""" }
-        exchange.reply(200, "application/json", "[$rows]")
+        exchange.reply(200, "application/json", benchmark(size).toJson())
     }
 
     server.start()
@@ -40,7 +49,7 @@ fun startDemoServer(port: Int): HttpServer {
 }
 
 // Only numbers and booleans, so no escaping is needed
-private fun Trace.toJson(): String {
+internal fun Trace.toJson(): String {
     val reads = read.joinToString(",") { """{"thread":${it.thread},"value":${it.value}}""" }
     val sorts = sort.joinToString(",") {
         """{"thread":${it.thread},"merged":${it.merged},"offset":${it.offset},"values":${it.values}}"""

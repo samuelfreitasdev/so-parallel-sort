@@ -30,6 +30,10 @@ thread (or 0) the whole list is sorted without a pool.
 
 Merging is a loop, so the stack only grows with the depth of the split (about 20 levels for a million numbers).
 
+A merge of 32,768 numbers or more is also parallel (`SortedRun.kt`). A list has no random access, so each sorted piece
+keeps a sample of one node in every 512. The samples give the values that divide the work and let each cut be found by
+binary search plus a short walk. The pairs of ranges are merged by different threads and linked in order.
+
 ## Demo
 
 `./gradlew demo` starts `DemoServer`, built on the JDK's `HttpServer`, listening only on this computer. The page is
@@ -37,7 +41,10 @@ Merging is a loop, so the stack only grows with the depth of the split (about 20
 
 - `/api/trace` runs a small read and sort and returns what each thread did. It uses the program's `readInto` and sort,
   adding pauses so the threads overlap. The "without lock" mode is separate code that forces the race condition.
-- `/api/benchmark` times the sort without recording anything.
+- `/api/benchmark` times the sort without recording anything, and the same numbers through an array for comparison.
+
+`./gradlew site` writes the static version to `build/site`, with recorded runs and the results of
+`./gradlew benchmark`. The `Site` workflow publishes it with GitHub Pages.
 
 ## Data
 

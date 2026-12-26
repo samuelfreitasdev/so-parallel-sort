@@ -31,6 +31,22 @@ tasks.register<JavaExec>("demo") {
     mainClass = "br.com.sf.so.trab01.demo.DemoServerKt"
 }
 
+tasks.register<JavaExec>("benchmark") {
+    group = "application"
+    description = "Measures the sort and records the results used by the static site"
+    classpath = sourceSets.main.get().runtimeClasspath
+    mainClass = "br.com.sf.so.trab01.demo.BenchmarkKt"
+    args("src/main/resources/demo/benchmark.json")
+}
+
+tasks.register<JavaExec>("site") {
+    group = "application"
+    description = "Builds the static demo in build/site"
+    classpath = sourceSets.main.get().runtimeClasspath
+    mainClass = "br.com.sf.so.trab01.demo.SiteBuilderKt"
+    args("build/site", "docs/images")
+}
+
 tasks.test {
     // Stops a hung test run instead of waiting forever
     timeout = Duration.ofMinutes(2)

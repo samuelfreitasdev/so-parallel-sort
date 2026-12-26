@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 325" width="720" height="325" font-family="system-ui,sans-serif" font-size="14" fill="#1c1c1a" role="img">
+<title>Time falls up to the number of cores; the array is faster</title>
+<rect width="720" height="325" fill="#fff"/>
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" fill="#66665f"/></marker></defs>
+<text x="20" y="28" fill="#1c1c1a" text-anchor="start" font-size="17">1,000,000 numbers: milliseconds by thread count</text>
+<rect x="40" y="70.0" width="20" height="190.0" rx="3" fill="#2563a8"/>
+<text x="50" y="64.0" fill="#66665f" text-anchor="middle" font-size="11">200</text>
+<rect x="62" y="201.0" width="20" height="59.0" rx="3" fill="#a3a39c"/>
+<text x="72" y="183.0230676705513" fill="#66665f" text-anchor="middle" font-size="11">62</text>
+<text x="61" y="280" fill="#1c1c1a" text-anchor="middle" font-size="14">1</text>
+<rect x="100" y="159.7" width="20" height="100.3" rx="3" fill="#2563a8"/>
+<text x="110" y="153.70275017836093" fill="#66665f" text-anchor="middle" font-size="11">106</text>
+<rect x="122" y="226.2" width="20" height="33.8" rx="3" fill="#a3a39c"/>
+<text x="132" y="208.22452431334824" fill="#66665f" text-anchor="middle" font-size="11">36</text>
+<text x="121" y="280" fill="#1c1c1a" text-anchor="middle" font-size="14">2</text>
+<rect x="160" y="202.4" width="20" height="57.6" rx="3" fill="#2563a8"/>
+<text x="170" y="196.37692002342598" fill="#66665f" text-anchor="middle" font-size="11">61</text>
+<rect x="182" y="238.8" width="20" height="21.2" rx="3" fill="#a3a39c"/>
+<text x="192" y="220.8053887496247" fill="#66665f" text-anchor="middle" font-size="11">22</text>
+<text x="181" y="280" fill="#1c1c1a" text-anchor="middle" font-size="14">4</text>
+<rect x="220" y="215.9" width="20" height="44.1" rx="3" fill="#2563a8"/>
+<text x="230" y="209.8766265993872" fill="#66665f" text-anchor="middle" font-size="11">47</text>
+<rect x="242" y="242.6" width="20" height="17.4" rx="3" fill="#a3a39c"/>
+<text x="252" y="224.6287271946214" fill="#66665f" text-anchor="middle" font-size="11">18</text>
+<text x="241" y="280" fill="#1c1c1a" text-anchor="middle" font-size="14">6</text>
+<rect x="280" y="220.7" width="20" height="39.3" rx="3" fill="#2563a8"/>
+<text x="290" y="214.73906260285085" fill="#66665f" text-anchor="middle" font-size="11">41</text>
+<rect x="302" y="243.6" width="20" height="16.4" rx="3" fill="#a3a39c"/>
+<text x="312" y="225.62706851813084" fill="#66665f" text-anchor="middle" font-size="11">17</text>
+<text x="301" y="280" fill="#1c1c1a" text-anchor="middle" font-size="14">8</text>
+<rect x="340" y="221.5" width="20" height="38.5" rx="3" fill="#2563a8"/>
+<text x="350" y="215.5446853886194" fill="#66665f" text-anchor="middle" font-size="11">41</text>
+<rect x="362" y="243.4" width="20" height="16.6" rx="3" fill="#a3a39c"/>
+<text x="372" y="225.38208803364327" fill="#66665f" text-anchor="middle" font-size="11">18</text>
+<text x="361" y="280" fill="#1c1c1a" text-anchor="middle" font-size="14">10</text>
+<rect x="400" y="214.5" width="20" height="45.5" rx="3" fill="#2563a8"/>
+<text x="410" y="208.5135228079328" fill="#66665f" text-anchor="middle" font-size="11">48</text>
+<rect x="422" y="243.4" width="20" height="16.6" rx="3" fill="#a3a39c"/>
+<text x="432" y="225.4387370844811" fill="#66665f" text-anchor="middle" font-size="11">17</text>
+<text x="421" y="280" fill="#1c1c1a" text-anchor="middle" font-size="14">12</text>
+<rect x="460" y="220.9" width="20" height="39.1" rx="3" fill="#2563a8"/>
+<text x="470" y="214.90968338077624" fill="#66665f" text-anchor="middle" font-size="11">41</text>
+<rect x="482" y="243.6" width="20" height="16.4" rx="3" fill="#a3a39c"/>
+<text x="492" y="225.5772173913443" fill="#66665f" text-anchor="middle" font-size="11">17</text>
+<text x="481" y="280" fill="#1c1c1a" text-anchor="middle" font-size="14">14</text>
+<rect x="520" y="219.6" width="20" height="40.4" rx="3" fill="#2563a8"/>
+<text x="530" y="213.62453702484453" fill="#66665f" text-anchor="middle" font-size="11">43</text>
+<rect x="542" y="243.5" width="20" height="16.5" rx="3" fill="#a3a39c"/>
+<text x="552" y="225.49795634833427" fill="#66665f" text-anchor="middle" font-size="11">17</text>
+<text x="541" y="280" fill="#1c1c1a" text-anchor="middle" font-size="14">16</text>
+<rect x="580" y="220.3" width="20" height="39.7" rx="3" fill="#2563a8"/>
+<text x="590" y="214.34761697844837" fill="#66665f" text-anchor="middle" font-size="11">42</text>
+<rect x="602" y="243.5" width="20" height="16.5" rx="3" fill="#a3a39c"/>
+<text x="612" y="225.4631678652655" fill="#66665f" text-anchor="middle" font-size="11">17</text>
+<text x="601" y="280" fill="#1c1c1a" text-anchor="middle" font-size="14">18</text>
+<rect x="640" y="220.4" width="20" height="39.6" rx="3" fill="#2563a8"/>
+<text x="650" y="214.37821475244047" fill="#66665f" text-anchor="middle" font-size="11">42</text>
+<rect x="662" y="241.9" width="20" height="18.1" rx="3" fill="#a3a39c"/>
+<text x="672" y="223.92201254345446" fill="#66665f" text-anchor="middle" font-size="11">19</text>
+<text x="661" y="280" fill="#1c1c1a" text-anchor="middle" font-size="14">20</text>
+<rect x="40" y="297" width="14" height="14" fill="#2563a8"/><text x="60" y="309" fill="#1c1c1a" text-anchor="start" font-size="14">linked list</text>
+<rect x="200" y="297" width="14" height="14" fill="#a3a39c"/><text x="220" y="309" fill="#1c1c1a" text-anchor="start" font-size="14">array (copy, sort, copy back)</text>
+<text x="690" y="309" fill="#66665f" text-anchor="end" font-size="14">8 cores</text>
+</svg>

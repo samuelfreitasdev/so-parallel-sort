@@ -7,23 +7,27 @@ itens continuam pendentes.
 
 ## Ordenação: feito
 
-A ordenação agora usa intercalação com laço, um pool com a quantidade de threads pedida, tamanho mínimo de pedaço e o
-tamanho da lista para achar o meio.
+A ordenação usa intercalação com laço, um pool com a quantidade de threads pedida, tamanho mínimo de pedaço, o tamanho
+da lista para achar o meio e intercalação paralela para pedaços grandes.
 
-Mediana de 11 execuções após aquecimento, Mac de 8 núcleos, JDK 21, Kotlin 2.5.0, com um benchmark temporário fora do
-repositório. Os valores mudam em outras máquinas. "Antes" é o código anterior, em que o valor era a profundidade da
-divisão.
+Mediana de 11 execuções após aquecimento, Mac de 8 núcleos, JDK 21, Kotlin 2.5.0. Os valores mudam em outras máquinas.
 
-| Threads | 10.000 antes | 10.000 agora | 110.011 antes | 110.011 agora | 1.000.000 agora |
-|---|---|---|---|---|---|
-| 1 | 0,99 ms | 0,82 ms | 16,7 ms | 13,3 ms | 223 ms |
-| 2 | 1,02 ms | 0,88 ms | 17,2 ms | 8,3 ms | 112 ms |
-| 4 | 1,03 ms | 0,79 ms | 17,7 ms | 7,0 ms | 77 ms |
-| 8 | 1,54 ms | 1,50 ms | 17,3 ms | 5,6 ms | 87 ms |
-| 20 | 8,75 ms | 1,48 ms | 186,7 ms | 6,9 ms | 79 ms |
+| Threads | 10.000 | 110.011 | 1.000.000 |
+|---|---|---|---|
+| 1 | 0,76 ms | 13,2 ms | 204 ms |
+| 2 | 0,69 ms | 7,7 ms | 105 ms |
+| 4 | 0,60 ms | 5,0 ms | 58 ms |
+| 8 | 0,70 ms | 4,1 ms | 41 ms |
+| 20 | 0,78 ms | 4,7 ms | 42 ms |
 
-Com 10.000 números, as threads não trazem ganho: a lista é pequena demais para compensar o custo de iniciá-las. Antes,
-1.000.000 de números terminavam em `StackOverflowError`.
+A primeira versão levava 186,7 ms para 110.011 números com 20 threads e estourava a pilha com 1.000.000. Antes da
+intercalação paralela, 8 threads levavam de 74 a 87 ms para 1.000.000.
+
+## Lista encadeada contra array
+
+O `./gradlew benchmark` também copia os números para um array, ordena com `Arrays.parallelSort` e monta a lista de novo.
+Com 1.000.000 de números isso leva 62 ms com 1 thread e 17 ms com 8, contra 200 ms e 41 ms da lista. O enunciado pede
+uma lista encadeada, então ela fica; a comparação mostra quanto isso custa.
 
 ## Diferenças para o enunciado: feito
 

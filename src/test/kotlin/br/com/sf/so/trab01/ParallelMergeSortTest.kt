@@ -33,6 +33,26 @@ internal class ParallelMergeSortTest {
         }
     }
 
+    /** Large enough for the parallel merge, with shapes that make its cuts uneven or empty. */
+    @Test(timeout = 30_000)
+    fun parallelMergeHandlesUnevenPieces() {
+        val size = 200_000
+        val random = Random(7)
+        val shapes = listOf(
+            IntArray(size) { it },
+            IntArray(size) { size - it },
+            IntArray(size) { 5 },
+            IntArray(size) { it % 2 },
+            IntArray(size) { if (it < size / 2) random.nextInt(0, 10) else random.nextInt(1_000, 2_000) },
+            IntArray(size) { if (random.nextInt(100) == 0) random.nextInt() else 42 }
+        )
+        for (values in shapes) {
+            for (threads in listOf(2, 7, 16)) {
+                assertSorts(values, threads)
+            }
+        }
+    }
+
     private fun randomValues(size: Int): IntArray {
         val random = Random(42)
         return IntArray(size) { random.nextInt(0, 1_000_000) }

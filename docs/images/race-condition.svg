@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 295" width="720" height="295" font-family="system-ui,sans-serif" font-size="14" fill="#1c1c1a" role="img">
+<title>Two threads overwrite the head of the list</title>
+<rect width="720" height="295" fill="#fff"/>
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" fill="#66665f"/></marker></defs>
+<text x="20" y="28" fill="#1c1c1a" text-anchor="start" font-size="17">Race condition: a number is lost without the lock</text>
+<text x="190" y="60" fill="#1c1c1a" text-anchor="middle" font-size="14">thread A</text>
+<text x="420" y="60" fill="#1c1c1a" text-anchor="middle" font-size="14">thread B</text>
+<text x="620" y="60" fill="#1c1c1a" text-anchor="middle" font-size="14">list</text>
+<text x="30" y="97" fill="#66665f" text-anchor="start" font-size="14">1</text>
+<rect x="90" y="75" width="200" height="34" rx="6" fill="#9cc7f2"/><text x="190.0" y="97.0" text-anchor="middle">reads the head [7]</text>
+<rect x="560" y="75" width="120" height="34" rx="6" fill="#ecece7"/><text x="620.0" y="97.0" text-anchor="middle">7</text>
+<text x="30" y="142" fill="#66665f" text-anchor="start" font-size="14">2</text>
+<rect x="320" y="120" width="200" height="34" rx="6" fill="#a5dfb4"/><text x="420.0" y="142.0" text-anchor="middle">reads the head [7]</text>
+<rect x="560" y="120" width="120" height="34" rx="6" fill="#ecece7"/><text x="620.0" y="142.0" text-anchor="middle">7</text>
+<text x="30" y="187" fill="#66665f" text-anchor="start" font-size="14">3</text>
+<rect x="90" y="165" width="200" height="34" rx="6" fill="#9cc7f2"/><text x="190.0" y="187.0" text-anchor="middle">writes 1 → 7</text>
+<rect x="560" y="165" width="120" height="34" rx="6" fill="#ecece7"/><text x="620.0" y="187.0" text-anchor="middle">1 → 7</text>
+<text x="30" y="232" fill="#66665f" text-anchor="start" font-size="14">4</text>
+<rect x="320" y="210" width="200" height="34" rx="6" fill="#a5dfb4"/><text x="420.0" y="232.0" text-anchor="middle">writes 2 → 7</text>
+<rect x="560" y="210" width="120" height="34" rx="6" fill="#f2aeb4"/><text x="620.0" y="232.0" text-anchor="middle">2 → 7</text>
+<text x="360" y="275" fill="#66665f" text-anchor="middle" font-size="14">The number 1 is no longer in the list.</text>
+</svg>

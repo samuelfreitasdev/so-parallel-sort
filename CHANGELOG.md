@@ -7,8 +7,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-25
+
 ### Added
 
+- Parallel merge, comparison with an array, static demo on GitHub Pages, figures and references.
 - Documentation in English and Portuguese, instructions for AI agents and community files.
 - CI on GitHub Actions and test timeouts.
 - Unit, integration and operating system concept tests.

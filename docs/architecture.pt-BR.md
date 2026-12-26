@@ -31,6 +31,11 @@ uma thread (ou 0), a lista toda é ordenada sem pool.
 A intercalação é um laço, então a pilha só cresce com a profundidade da divisão (cerca de 20 níveis para um milhão de
 números).
 
+Uma intercalação de 32.768 números ou mais também é paralela (`SortedRun.kt`). Uma lista não tem acesso aleatório,
+então cada pedaço ordenado guarda uma amostra de um nó a cada 512. As amostras dão os valores que dividem o trabalho e
+permitem achar cada corte com busca binária mais uma caminhada curta. Os pares de faixas são intercalados por threads
+diferentes e ligados em ordem.
+
 ## Demonstração
 
 `./gradlew demo` inicia o `DemoServer`, feito com o `HttpServer` do JDK e acessível apenas neste computador. A página é
@@ -39,7 +44,10 @@ números).
 - `/api/trace` faz uma leitura e ordenação pequenas e devolve o que cada thread fez. Usa o `readInto` e a ordenação do
   programa, com pausas para as threads se sobreporem. O modo "sem lock" é um código à parte que força a condição de
   corrida.
-- `/api/benchmark` cronometra a ordenação sem gravar eventos.
+- `/api/benchmark` cronometra a ordenação sem gravar eventos, e os mesmos números em um array para comparar.
+
+`./gradlew site` grava a versão estática em `build/site`, com execuções gravadas e os resultados do
+`./gradlew benchmark`. O workflow `Site` a publica no GitHub Pages.
 
 ## Dados
 

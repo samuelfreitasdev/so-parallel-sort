@@ -8,6 +8,23 @@
 Operating Systems course assignment: read integers from several files into a linked list, sort it in parallel, measure
 the sorting time for different thread counts and write the result to a file. Written in Kotlin.
 
+**[Try the online demo](https://samuelfreitasdev.github.io/so-parallel-sort/)** (it replays recorded runs, nothing to install).
+
+![The demo: reading with a lock, sorting by four threads and time per thread count](docs/images/demo.png)
+
+## From a slower sort to a 5 times speedup
+
+This was a 2019 course assignment, later modernized. Measuring it showed that the parallel sort did not work:
+
+| Problem found | Fix | Result (8-core machine) |
+|---|---|---|
+| the "number of threads" was the depth of the split, so 20 meant half a million tasks | a pool with exactly N threads and a minimum piece size | 110,011 numbers with 20 threads: 186.7 ms to 4.7 ms |
+| the recursive merge overflowed the stack | a merge loop | 1,000,000 numbers now sort |
+| the last merge ran on a single thread | a parallel merge that cuts both lists by ranges of values | 1,000,000 numbers: 204 ms with 1 thread, 41 ms with 8 |
+
+An array sorted by `Arrays.parallelSort` is still about 2.4 times faster, even paying to copy the list to it and back:
+following pointers is expensive for the processor cache.
+
 ## Demo
 
 A local page that shows the reading with the lock (and the race condition without it), the parallel sort thread by
@@ -23,6 +40,7 @@ Then open http://localhost:8765.
 
 - [Operating system concepts](docs/os-concepts.md): what is applied and where
 - [Architecture](docs/architecture.md): how the program works
+- [References and bibliography](docs/references.md)
 - [Development](docs/development.md): requirements, commands and tests
 - [Optimizations](docs/optimizations.md): what was fixed and what is still pending, with measurements
 

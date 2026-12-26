@@ -17,6 +17,9 @@
 | `./gradlew test` | roda os testes |
 | `./gradlew run` | ordena os arquivos de `input/` |
 | `./gradlew demo` | serve a demonstração em http://localhost:8765 |
+| `./gradlew benchmark` | mede a ordenação e grava os resultados mostrados no site |
+| `./gradlew site` | gera a demonstração estática em `build/site` |
+| `python3 tools/figures.py` | redesenha as figuras de `docs/images` |
 
 ## Arquivos de entrada
 
