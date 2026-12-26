@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta name="demo-mode" content="server">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Parallel sort demo</title>
 <style>
@@ -28,6 +29,11 @@
   .concepts article { background:var(--cell); border-radius:8px; padding:10px 12px }
   .concepts h3 { font-size:14px; margin:0 0 4px }
   .concepts p { margin:0 0 4px; font-size:13px }
+  figure { margin:12px 0 0 } figure img { max-width:100%; height:auto; background:#fff; border-radius:8px }
+  a { color:var(--accent) } li { margin-bottom:4px }
+  .bars .array { background:var(--muted) }
+  .pair { display:flex; flex-direction:row !important; gap:2px; align-items:flex-end; justify-content:center !important; height:auto !important }
+  .pair i { flex:1; min-width:4px }
 </style>
 </head>
 <body>
@@ -74,6 +80,13 @@
 <section>
   <h2 data-t="conceptsTitle"></h2>
   <div class="concepts" id="concepts"></div>
+  <div id="figures"></div>
+</section>
+
+<section>
+  <h2 data-t="referencesTitle"></h2>
+  <ul id="references"></ul>
+  <p><a href="https://github.com/samuelfreitasdev/so-parallel-sort" data-t="code"></a></p>
 </section>
 
 <script>
@@ -81,13 +94,13 @@ const TEXT = {
   pt: { title:'Ordenação paralela de uma lista encadeada', perFile:'Números por arquivo', useLock:'Usar lock', speed:'Velocidade',
     run:'Executar', readTitle:'1. Leitura: 10 threads, 1 lista', readHelp:'Borda cheia: a thread que acabou de inserir com o lock. Tracejada: esperando o lock.',
     sortTitle:'2. Ordenação: dividir, ordenar e intercalar', sortHelp:'Cada cor é uma thread. Ela pinta o trecho que ordenou ou intercalou.',
-    benchTitle:'3. Desempenho', conceptsTitle:'Conceitos de sistemas operacionais aplicados', here:'Aqui:', size:'Tamanho da lista', measure:'Medir', benchHelp:'Mediana de 5 execuções após aquecimento, sem gravar eventos. Milissegundos por número de threads.',
+    benchTitle:'3. Desempenho', conceptsTitle:'Conceitos de sistemas operacionais aplicados', here:'Aqui:', referencesTitle:'Referências', code:'Código no GitHub', listTime:'lista encadeada', arrayTime:'array', recorded:'Medido em uma máquina com {0} núcleos, Java {1}.', size:'Tamanho da lista', measure:'Medir', benchHelp:'Milissegundos por número de threads, sem gravar eventos. Azul: a lista encadeada deste projeto. Cinza: os mesmos números copiados para um array, ordenados com Arrays.parallelSort e devolvidos a uma lista.',
     ok:'Os {0} números estão na lista.', lost:'Condição de corrida: {1} de {0} números se perderam. Sem lock, as threads leram o mesmo início da lista (intercalação forçada para sempre aparecer).',
     piece:'Thread {0} ordenou as posições {1} a {2}', merge:'Thread {0} intercalou as posições {1} a {2}', measuring:'Medindo...', failed:'O servidor não respondeu. Confira se `./gradlew demo` está rodando.' },
   en: { title:'Parallel sort of a linked list', perFile:'Numbers per file', useLock:'Use the lock', speed:'Speed',
     run:'Run', readTitle:'1. Reading: 10 threads, 1 list', readHelp:'Solid border: the thread that just inserted, holding the lock. Dashed: waiting for the lock.',
     sortTitle:'2. Sorting: split, sort and merge', sortHelp:'Each color is a thread. It paints the range it sorted or merged.',
-    benchTitle:'3. Performance', conceptsTitle:'Operating system concepts applied', here:'Here:', size:'List size', measure:'Measure', benchHelp:'Median of 5 runs after warm-up, recording no events. Milliseconds per thread count.',
+    benchTitle:'3. Performance', conceptsTitle:'Operating system concepts applied', here:'Here:', referencesTitle:'References', code:'Code on GitHub', listTime:'linked list', arrayTime:'array', recorded:'Measured on a machine with {0} cores, Java {1}.', size:'List size', measure:'Measure', benchHelp:'Milliseconds per thread count, recording no events. Blue: the linked list of this project. Gray: the same numbers copied to an array, sorted with Arrays.parallelSort and put back into a list.',
     ok:'All {0} numbers are in the list.', lost:'Race condition: {1} of {0} numbers were lost. Without the lock, the threads read the same head of the list (interleaving forced so it always shows).',
     piece:'Thread {0} sorted positions {1} to {2}', merge:'Thread {0} merged positions {1} to {2}', measuring:'Measuring...', failed:'The server did not answer. Check that `./gradlew demo` is running.' }
 };
@@ -142,7 +155,7 @@ const CONCEPTS = {
   [
    "Lei de Amdahl",
    "a parte que continua serial limita o ganho total",
-   "a última intercalação é feita por uma única thread"
+   "dividir e juntar continuam seriais, então 8 threads dão cerca de 5 vezes, não 8"
   ],
   [
    "Pilha de chamadas",
@@ -199,7 +212,7 @@ const CONCEPTS = {
   [
    "Amdahl's law",
    "the part that stays serial limits the total speedup",
-   "the last merge is done by a single thread"
+   "splitting and joining stay serial, so 8 threads give about 5 times, not 8"
   ],
   [
    "Call stack",
@@ -208,6 +221,18 @@ const CONCEPTS = {
   ]
  ]
 };
+CONCEPTS.alt = {
+  pt: { 'shared-memory':'Threads compartilhando uma lista', 'race-condition':'Condição de corrida', 'fork-join':'Fork e join', 'speedup':'Tempo por número de threads' },
+  en: { 'shared-memory':'Threads sharing a list', 'race-condition':'Race condition', 'fork-join':'Fork and join', 'speedup':'Time by thread count' }
+};
+const STATIC = document.querySelector('meta[name=demo-mode]').content === 'static';
+const FIGURES = ['shared-memory', 'race-condition', 'fork-join', 'speedup'];
+const REFERENCES = [
+  ['Silberschatz, Galvin, Gagne. Operating System Concepts, 10th ed. Wiley, 2018.', 'https://www.os-book.com/OS10/'],
+  ['Arpaci-Dusseau, R.; Arpaci-Dusseau, A. Operating Systems: Three Easy Pieces.', 'https://pages.cs.wisc.edu/~remzi/OSTEP/'],
+  ['Cormen, Leiserson, Rivest, Stein. Introduction to Algorithms, 4th ed. MIT Press, 2022.', 'https://mitpress.mit.edu/9780262046305/introduction-to-algorithms/'],
+  ['Lea, D. A Java Fork/Join Framework. 2000.', 'https://gee.cs.oswego.edu/dl/papers/fj.pdf']
+];
 const COLORS = ['#9cc7f2','#a5dfb4','#f6cf85','#f2aeb4','#cbb8f0','#9fdcd8','#e6c3a3','#d5df8f'];
 const $ = id => document.getElementById(id);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -237,7 +262,24 @@ function translate() {
     card.lastChild.className = 'muted';
     return card;
   }));
+  const suffix = lang === 'pt' ? '.pt-BR' : '';
+  $('figures').replaceChildren(...FIGURES.map(name => {
+    const figure = document.createElement('figure'), image = document.createElement('img');
+    image.src = `images/${name}${suffix}.svg`;
+    image.alt = CONCEPTS.alt[lang][name];
+    image.loading = 'lazy';
+    figure.append(image);
+    return figure;
+  }));
+  showBars();
 }
+$('references').replaceChildren(...REFERENCES.map(([text, url]) => {
+  const item = document.createElement('li'), link = document.createElement('a');
+  link.href = url;
+  link.textContent = text;
+  item.append(link);
+  return item;
+}));
 function cell(parent, text) {
   const span = document.createElement('span');
   span.textContent = text;
@@ -259,7 +301,9 @@ $('run').onclick = async () => {
   showResults();
   let trace;
   try {
-    trace = await get(`/api/trace?perFile=${$('perFile').value}&threads=${$('threads').value}&lock=${$('lock').checked}`);
+    const perFile = $('perFile').value, threads = $('threads').value, lock = $('lock').checked;
+    trace = await get(STATIC ? `data/trace-${perFile}-${threads}-${lock}.json`
+      : `api/trace?perFile=${perFile}&threads=${threads}&lock=${lock}`);
   } catch (e) { $('readResult').textContent = t().failed; return; }
 
   const readers = [...$('readers').children];
@@ -294,27 +338,58 @@ $('run').onclick = async () => {
   }
 };
 
+let bars = null;
+
+function showBars() {
+  if (!bars) return;
+  const t = TEXT[lang];
+  const max = Math.max(...bars.rows.flatMap(r => [r.millis, r.arrayMillis]));
+  $('bars').replaceChildren(...bars.rows.map(r => {
+    const column = document.createElement('div'), value = document.createElement('span'),
+      pair = document.createElement('div'), label = document.createElement('span');
+    value.textContent = r.millis.toFixed(1);
+    pair.className = 'pair';
+    for (const [millis, kind, name] of [[r.millis, 'list', t.listTime], [r.arrayMillis, 'array', t.arrayTime]]) {
+      const bar = document.createElement('i');
+      bar.className = kind;
+      bar.style.height = Math.max(2, millis / max * 130) + 'px';
+      bar.title = `${name}: ${millis.toFixed(1)} ms`;
+      pair.append(bar);
+    }
+    label.textContent = r.threads;
+    column.append(value, pair, label);
+    return column;
+  }));
+  $('benchStatus').textContent = bars.machine ? format(t.recorded, ...bars.machine) : '';
+}
+
 $('bench').onclick = async () => {
   $('bench').disabled = true;
   $('benchStatus').textContent = TEXT[lang].measuring;
   try {
-    const rows = await get('/api/benchmark?size=' + $('size').value);
-    const max = Math.max(...rows.map(r => r.millis));
-    $('bars').replaceChildren(...rows.map(r => {
-      const column = document.createElement('div'), value = document.createElement('span'), bar = document.createElement('i'), label = document.createElement('span');
-      value.textContent = r.millis.toFixed(1);
-      bar.style.height = Math.max(2, r.millis / max * 130) + 'px';
-      label.textContent = r.threads;
-      column.append(value, bar, label);
-      return column;
-    }));
-    $('benchStatus').textContent = '';
+    const size = $('size').value;
+    if (STATIC) {
+      const recorded = await get('data/benchmark.json');
+      bars = { rows: recorded.sizes[size], machine: [recorded.cores, recorded.java] };
+    } else {
+      bars = { rows: await get('api/benchmark?size=' + size) };
+    }
+    showBars();
   } catch (e) { $('benchStatus').textContent = TEXT[lang].failed; }
   $('bench').disabled = false;
 };
 
 $('lang').onclick = () => { lang = lang === 'pt' ? 'en' : 'pt'; translate(); };
+const query = new URLSearchParams(location.search);
+if (query.get('lang') === 'en') lang = 'en';
 translate();
+if (query.has('autorun')) {
+  $('lock').checked = query.get('lock') !== 'false';
+  $('speed').options[2].value = '0';
+  $('speed').value = '0';
+  $('run').click();
+  $('bench').click();
+}
 </script>
 </body>
 </html>

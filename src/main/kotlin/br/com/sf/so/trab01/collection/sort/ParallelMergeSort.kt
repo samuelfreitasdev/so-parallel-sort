@@ -14,34 +14,44 @@ internal fun interface SortObserver {
 class ParallelMergeSort private constructor(
     private val head: LinkedList.Node?,
     private val length: Int,
-    private val sequentialThreshold: Int,
-    private val offset: Int,
-    private val observer: SortObserver?
-) : RecursiveTask<LinkedList.Node?>() {
+    private val settings: Settings,
+    private val offset: Int
+) {
 
-    override fun compute(): LinkedList.Node? {
-        if (length <= sequentialThreshold) {
-            return sortSequentially(head, length).also { notify(merged = false, it) }
+    private class Settings(val sequentialThreshold: Int, val threads: Int, val observer: SortObserver?)
+
+    private inner class Task : RecursiveTask<SortedRun>() {
+
+        override fun compute(): SortedRun {
+            if (length <= settings.sequentialThreshold) {
+                return SortedRun.of(sortSequentially(head, length)).also { notify(merged = false, it.head) }
+            }
+
+            val half = length / 2
+            val secondHalf = splitAfter(head!!, half)
+
+            val left = ParallelMergeSort(head, half, settings, offset).Task()
+            left.fork()
+            val right = ParallelMergeSort(secondHalf, length - half, settings, offset + half).Task().compute()
+
+            return mergeRuns(left.join(), right).also { notify(merged = true, it.head) }
         }
-
-        val half = length / 2
-        val secondHalf = splitAfter(head!!, half)
-
-        val left = ParallelMergeSort(head, half, sequentialThreshold, offset, observer)
-        left.fork()
-        val right =
-            ParallelMergeSort(secondHalf, length - half, sequentialThreshold, offset + half, observer).compute()
-
-        return merge(left.join(), right).also { notify(merged = true, it) }
     }
 
+    private fun mergeRuns(left: SortedRun, right: SortedRun) =
+        if (length >= PARALLEL_MERGE_SIZE) parallelMerge(left, right, settings.threads)
+        else merge(left.head, right.head)
+
     private fun notify(merged: Boolean, sorted: LinkedList.Node?) {
-        observer?.onStep(merged, offset, generateSequence(sorted) { it.next }.map { it.value }.toList())
+        settings.observer?.onStep(merged, offset, generateSequence(sorted) { it.next }.map { it.value }.toList())
     }
 
     companion object {
         /** Below this size, creating more tasks costs more than it saves. */
         private const val MIN_PIECE = 1024
+
+        /** Merges smaller than this are not worth splitting. */
+        private const val PARALLEL_MERGE_SIZE = 32_768
 
         /** More pieces than threads, so an idle thread can take work from a busy one. */
         private const val PIECES_PER_THREAD = 4
@@ -66,7 +76,8 @@ class ParallelMergeSort private constructor(
             val threshold = maxOf(list.size / (threads * PIECES_PER_THREAD), minPiece)
             val pool = newPool(threads, factory)
             try {
-                list.head = pool.invoke(ParallelMergeSort(list.head, list.size, threshold, 0, observer))
+                val settings = Settings(threshold, threads, observer)
+                list.head = pool.invoke(ParallelMergeSort(list.head, list.size, settings, 0).Task()).head
             } finally {
                 pool.shutdown()
             }
@@ -86,7 +97,7 @@ class ParallelMergeSort private constructor(
             val half = length / 2
             val secondHalf = splitAfter(head!!, half)
 
-            return merge(sortSequentially(head, half), sortSequentially(secondHalf, length - half))
+            return mergeNodes(sortSequentially(head, half), sortSequentially(secondHalf, length - half))
         }
 
         /** Cuts the list after [count] nodes and returns the head of the rest. */
@@ -96,28 +107,6 @@ class ParallelMergeSort private constructor(
             val rest = last.next
             last.next = null
             return rest
-        }
-
-        private fun merge(left: LinkedList.Node?, right: LinkedList.Node?): LinkedList.Node? {
-            val start = LinkedList.Node(0)
-            var tail = start
-            var a = left
-            var b = right
-
-            while (a != null && b != null) {
-                if (a.value <= b.value) {
-                    tail.next = a
-                    tail = a
-                    a = a.next
-                } else {
-                    tail.next = b
-                    tail = b
-                    b = b.next
-                }
-            }
-            tail.next = a ?: b
-
-            return start.next
         }
     }
 }

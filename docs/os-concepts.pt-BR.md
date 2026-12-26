@@ -15,10 +15,18 @@ Os conceitos aplicados neste projeto e onde ver cada um.
 | **Sincronização com join** | uma thread espera outras terminarem e então enxerga o que escreveram | a ordenação só começa quando todos os leitores terminam; cada tarefa faz join da outra metade | `readFiles`, `compute` |
 | **Pool de threads e roubo de tarefas** | um conjunto fixo de threads executa muitas tarefas; uma thread ociosa pega trabalho de outra ocupada | `ForkJoinPool` com N threads e 4 pedaços por thread | `ParallelMergeSort.kt` |
 | **Custo do paralelismo** | criar threads, escaloná-las e alternar entre elas leva tempo | com 10.000 números, mais threads não trazem ganho | demonstração, etapa 3 |
-| **Lei de Amdahl** | a parte que continua serial limita o ganho total | a última intercalação é feita por uma única thread | [medições](optimizations.pt-BR.md) |
+| **Lei de Amdahl** | a parte que continua serial limita o ganho total | dividir e juntar continuam seriais, então 8 threads dão cerca de 5 vezes, não 8 | [medições](optimizations.pt-BR.md) |
 | **Pilha de chamadas** | cada thread tem uma pilha limitada para as chamadas pendentes | a antiga intercalação recursiva a estourava; agora é um laço | `ParallelMergeSort.kt` |
 
+## Threads e memória compartilhada
+
+Todas as threads do processo enxergam a mesma lista, então o acesso a ela precisa ser controlado.
+
+![Threads compartilhando uma lista](images/shared-memory.pt-BR.svg)
+
 ## A condição de corrida, passo a passo
+
+![Condição de corrida](images/race-condition.pt-BR.svg)
 
 O `push` faz duas coisas: lê o início da lista e depois o substitui.
 
@@ -31,6 +39,22 @@ O `push` faz duas coisas: lê o início da lista e depois o substitui.
 
 O número 1 sumiu. Com o lock, B só consegue ler o início depois que A o gravou.
 
+## Fork e join
+
+A lista é dividida até os pedaços ficarem pequenos, os pedaços são ordenados por threads diferentes e os resultados
+são intercalados. Uma intercalação grande também é dividida: as duas listas são cortadas nos mesmos valores, e cada
+faixa é intercalada por uma thread.
+
+![Fork e join](images/fork-join.pt-BR.svg)
+
+## Ganho de desempenho
+
+O tempo cai até o número de threads chegar ao número de núcleos do processador. O array é mais rápido porque seus
+números ficam lado a lado na memória, o que o cache do processador aproveita; na lista, o processador precisa seguir
+ponteiros. Veja os números em [Otimizações](optimizations.pt-BR.md).
+
+![Tempo por número de threads](images/speedup.pt-BR.svg)
+
 ## Por que não há deadlock
 
 Um deadlock exige threads segurando um recurso enquanto esperam outro. Aqui há um único lock e nenhuma thread pede um
@@ -39,3 +63,7 @@ segundo.
 ## Testes
 
 `OperatingSystemConceptsTest` confere a exclusão mútua, as inserções sob o lock e o limite de threads do pool.
+
+## Referências
+
+Os livros e artigos por trás de cada conceito estão em [Referências e bibliografia](references.pt-BR.md).

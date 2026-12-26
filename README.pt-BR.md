@@ -8,6 +8,23 @@
 Trabalho de Sistemas Operacionais: ler inteiros de vários arquivos para uma lista encadeada, ordená-la em paralelo,
 medir o tempo da ordenação com diferentes quantidades de threads e gravar o resultado em um arquivo. Feito em Kotlin.
 
+**[Veja a demonstração online](https://samuelfreitasdev.github.io/so-parallel-sort/)** (ela reproduz execuções gravadas, sem instalar nada).
+
+![A demonstração: leitura com lock, ordenação por quatro threads e tempo por quantidade de threads](docs/images/demo.pt-BR.png)
+
+## De uma ordenação lenta a um ganho de 5 vezes
+
+Este foi um trabalho de disciplina de 2019, depois modernizado. Ao medir, a ordenação paralela não funcionava:
+
+| Problema encontrado | Correção | Resultado (máquina com 8 núcleos) |
+|---|---|---|
+| o "número de threads" era a profundidade da divisão, então 20 significava meio milhão de tarefas | um pool com exatamente N threads e um tamanho mínimo de pedaço | 110.011 números com 20 threads: de 186,7 ms para 4,7 ms |
+| a intercalação recursiva estourava a pilha | intercalação com laço | 1.000.000 de números agora são ordenados |
+| a última intercalação rodava em uma única thread | intercalação paralela, que corta as duas listas por faixas de valores | 1.000.000 de números: 204 ms com 1 thread, 41 ms com 8 |
+
+Um array ordenado por `Arrays.parallelSort` ainda é cerca de 2,4 vezes mais rápido, mesmo pagando a cópia da lista para
+ele e de volta: seguir ponteiros custa caro para o cache do processador.
+
 ## Demonstração
 
 Uma página local que mostra a leitura com o lock (e a condição de corrida sem ele), a ordenação paralela thread por
@@ -23,6 +40,7 @@ Depois abra http://localhost:8765.
 
 - [Conceitos de SO](docs/os-concepts.pt-BR.md): o que é aplicado e onde
 - [Arquitetura](docs/architecture.pt-BR.md): como o programa funciona
+- [Referências e bibliografia](docs/references.pt-BR.md)
 - [Desenvolvimento](docs/development.pt-BR.md): requisitos, comandos e testes
 - [Otimizações](docs/optimizations.pt-BR.md): o que foi corrigido e o que está pendente, com medições
 

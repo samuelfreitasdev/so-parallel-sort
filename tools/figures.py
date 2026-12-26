@@ -1,0 +1,109 @@
+"""Draws the figures of docs/images, in English and Portuguese. Usage: python3 tools/figures.py"""
+import json
+import pathlib
+from html import escape
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+OUT = ROOT / "docs" / "images"
+INK, MUTED, LINE, CELL = "#1c1c1a", "#66665f", "#c9c9c2", "#ecece7"
+BLUE, GREEN, AMBER, RED = "#9cc7f2", "#a5dfb4", "#f6cf85", "#f2aeb4"
+
+
+def svg(height, title, body):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 {height}" width="720" height="{height}" '
+            f'font-family="system-ui,sans-serif" font-size="14" fill="{INK}" role="img">\n<title>{escape(title)}</title>\n'
+            f'<rect width="720" height="{height}" fill="#fff"/>\n'
+            f'<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">'
+            f'<path d="M0 0 8 4 0 8z" fill="{MUTED}"/></marker></defs>\n{body}</svg>\n')
+
+
+def box(x, y, w, h, text, fill=CELL):
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="{fill}"/>'
+            f'<text x="{x + w / 2}" y="{y + h / 2 + 5}" text-anchor="middle">{escape(text)}</text>\n')
+
+
+def text(x, y, value, color=INK, anchor="start", size=14):
+    return f'<text x="{x}" y="{y}" fill="{color}" text-anchor="{anchor}" font-size="{size}">{escape(value)}</text>\n'
+
+
+def arrow(x1, y1, x2, y2):
+    return f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{MUTED}" marker-end="url(#a)"/>\n'
+
+
+def shared_memory(t):
+    body = text(20, 28, t("One process: threads share its memory", "Um processo: as threads compartilham a memória"), size=17)
+    body += f'<rect x="20" y="45" width="680" height="215" rx="10" fill="none" stroke="{LINE}"/>\n'
+    for i, color in enumerate([BLUE, GREEN, AMBER, RED]):
+        x = 60 + i * 165
+        body += box(x, 65, 105, 40, f"thread {i}", color) + arrow(x + 52, 105, 360 + (i - 1.5) * 40, 148)
+    body += box(285, 150, 150, 40, t("lock: one at a time", "lock: uma por vez"))
+    body += arrow(360, 190, 360, 210)
+    for i, value in enumerate(["42", "7", "93", "15", "8"]):
+        x = 200 + i * 70
+        body += box(x, 213, 45, 30, value) + (arrow(x + 45, 228, x + 69, 228) if i < 4 else "")
+    body += text(180, 233, t("list", "lista"), MUTED, "end")
+    return svg(275, t("Threads sharing a linked list guarded by a lock", "Threads compartilhando uma lista protegida por lock"), body)
+
+
+def race_condition(t):
+    body = text(20, 28, t("Race condition: a number is lost without the lock", "Condição de corrida: sem lock, um número se perde"), size=17)
+    body += text(190, 60, "thread A", anchor="middle") + text(420, 60, "thread B", anchor="middle") + text(620, 60, t("list", "lista"), anchor="middle")
+    steps = [
+        (t("reads the head [7]", "lê o início [7]"), None, "7"),
+        (None, t("reads the head [7]", "lê o início [7]"), "7"),
+        (t("writes 1 → 7", "grava 1 → 7"), None, "1 → 7"),
+        (None, t("writes 2 → 7", "grava 2 → 7"), "2 → 7"),
+    ]
+    for i, (a, b, state) in enumerate(steps):
+        y = 75 + i * 45
+        body += text(30, y + 22, str(i + 1), MUTED)
+        if a:
+            body += box(90, y, 200, 34, a, BLUE)
+        if b:
+            body += box(320, y, 200, 34, b, GREEN)
+        body += box(560, y, 120, 34, state, RED if i == 3 else CELL)
+    body += text(360, 275, t("The number 1 is no longer in the list.", "O número 1 não está mais na lista."), MUTED, "middle")
+    return svg(295, t("Two threads overwrite the head of the list", "Duas threads sobrescrevem o início da lista"), body)
+
+
+def fork_join(t):
+    body = text(20, 28, t("Fork/join: split, sort in parallel, merge", "Fork/join: dividir, ordenar em paralelo e intercalar"), size=17)
+    body += box(210, 45, 300, 32, t("whole list", "lista inteira"))
+    for x in (60, 390):
+        body += arrow(360, 77, x + 135, 98) + box(x, 100, 270, 32, t("half", "metade"))
+    for i, color in enumerate([BLUE, GREEN, AMBER, RED]):
+        x = 40 + i * 165
+        body += arrow(195 if i < 2 else 525, 132, x + 72, 153) + box(x, 155, 145, 32, f"thread {i}: " + t("sort", "ordena"), color)
+    for x, center in ((60, 112), (390, 442)):
+        body += arrow(center, 187, x + 135, 213) + arrow(center + 165, 187, x + 135, 213)
+        body += box(x, 215, 270, 32, t("merge (join)", "intercala (join)"))
+        body += arrow(x + 135, 247, 360, 273)
+    body += text(30, 299, t("last merge", "última"), MUTED)
+    for i, color in enumerate([BLUE, GREEN, AMBER, RED]):
+        body += box(150 + i * 120, 275, 115, 36, t("range", "faixa") + f" {i + 1}", color)
+    body += text(360, 335, t("The last merge is also divided, by ranges of values.", "A última intercalação também é dividida, por faixas de valores."), MUTED, "middle")
+    return svg(350, t("The list is split, sorted by four threads and merged", "A lista é dividida, ordenada por quatro threads e intercalada"), body)
+
+
+def speedup(t):
+    data = json.loads((ROOT / "src/main/resources/demo/benchmark.json").read_text())
+    rows = data["sizes"]["1000000"]
+    top = max(r["millis"] for r in rows)
+    body = text(20, 28, t("1,000,000 numbers: milliseconds by thread count", "1.000.000 de números: milissegundos por número de threads"), size=17)
+    for i, r in enumerate(rows):
+        x = 40 + i * 60
+        for j, (key, color) in enumerate((("millis", "#2563a8"), ("arrayMillis", "#a3a39c"))):
+            h = r[key] / top * 190
+            body += f'<rect x="{x + j * 22}" y="{260 - h:.1f}" width="20" height="{h:.1f}" rx="3" fill="{color}"/>\n'
+            body += text(x + j * 22 + 10, 254 - h - (12 if j else 0), f"{r[key]:.0f}", MUTED, "middle", 11)
+        body += text(x + 21, 280, str(r["threads"]), anchor="middle")
+    body += f'<rect x="40" y="297" width="14" height="14" fill="#2563a8"/>' + text(60, 309, t("linked list", "lista encadeada"))
+    body += f'<rect x="200" y="297" width="14" height="14" fill="#a3a39c"/>' + text(220, 309, t("array (copy, sort, copy back)", "array (copiar, ordenar, devolver)"))
+    body += text(690, 309, t(f'{data["cores"]} cores', f'{data["cores"]} núcleos'), MUTED, "end")
+    return svg(325, t("Time falls up to the number of cores; the array is faster", "O tempo cai até o número de núcleos; o array é mais rápido"), body)
+
+
+OUT.mkdir(parents=True, exist_ok=True)
+for name, draw in (("shared-memory", shared_memory), ("race-condition", race_condition), ("fork-join", fork_join), ("speedup", speedup)):
+    for suffix, pick in (("", 0), (".pt-BR", 1)):
+        (OUT / f"{name}{suffix}.svg").write_text(draw(lambda en, pt: (en, pt)[pick]))

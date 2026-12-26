@@ -4,6 +4,11 @@ Guia para agentes de IA neste repositório. Leia também a [arquitetura](docs/ar
 [guia de desenvolvimento](docs/development.pt-BR.md) e as [otimizações pendentes](docs/optimizations.pt-BR.md).
 Regras por assunto ficam em `.claude/rules/`.
 
+## Site e figuras
+
+`./gradlew site` gera a demonstração estática; o workflow `pages.yml` publica. `./gradlew benchmark` atualiza
+`src/main/resources/demo/benchmark.json`; depois rode `python3 tools/figures.py`.
+
 ## Documentação dos conceitos
 
 Os conceitos de SO estão em `docs/os-concepts*.md` e repetidos em `CONCEPTS` na página da demonstração. Mude os dois.

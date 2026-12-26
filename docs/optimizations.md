@@ -7,22 +7,27 @@ other items are still pending.
 
 ## Sorting: done
 
-The sort now uses an iterative merge, a pool with the number of threads asked for, a minimum piece size and the list
-length to find the middle.
+The sort uses an iterative merge, a pool with the number of threads asked for, a minimum piece size, the list length to
+find the middle and a parallel merge for large pieces.
 
-Median of 11 runs after warm-up, 8-core Mac, JDK 21, Kotlin 2.5.0, using a temporary benchmark outside the repository.
-Values will differ on other machines. "Before" is the previous code, where the value was the split depth.
+Median of 11 runs after warm-up, 8-core Mac, JDK 21, Kotlin 2.5.0. Values differ on other machines.
 
-| Threads | 10,000 before | 10,000 now | 110,011 before | 110,011 now | 1,000,000 now |
-|---|---|---|---|---|---|
-| 1 | 0.99 ms | 0.82 ms | 16.7 ms | 13.3 ms | 223 ms |
-| 2 | 1.02 ms | 0.88 ms | 17.2 ms | 8.3 ms | 112 ms |
-| 4 | 1.03 ms | 0.79 ms | 17.7 ms | 7.0 ms | 77 ms |
-| 8 | 1.54 ms | 1.50 ms | 17.3 ms | 5.6 ms | 87 ms |
-| 20 | 8.75 ms | 1.48 ms | 186.7 ms | 6.9 ms | 79 ms |
+| Threads | 10,000 | 110,011 | 1,000,000 |
+|---|---|---|---|
+| 1 | 0.76 ms | 13.2 ms | 204 ms |
+| 2 | 0.69 ms | 7.7 ms | 105 ms |
+| 4 | 0.60 ms | 5.0 ms | 58 ms |
+| 8 | 0.70 ms | 4.1 ms | 41 ms |
+| 20 | 0.78 ms | 4.7 ms | 42 ms |
 
-With 10,000 numbers, threads bring no gain: the list is too small to pay for starting them. Before, 1,000,000 numbers
-ended in `StackOverflowError`.
+The first version took 186.7 ms for 110,011 numbers with 20 threads and overflowed the stack with 1,000,000. Before the
+parallel merge, 8 threads took 74 to 87 ms for 1,000,000.
+
+## Linked list against array
+
+`./gradlew benchmark` also copies the numbers to an array, sorts it with `Arrays.parallelSort` and builds a list again.
+With 1,000,000 numbers that takes 62 ms with 1 thread and 17 ms with 8, against 200 ms and 41 ms for the list. The
+assignment asks for a linked list, so it stays; the comparison shows what it costs.
 
 ## Differences from the assignment: done
 

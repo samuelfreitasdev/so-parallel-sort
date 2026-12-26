@@ -17,6 +17,9 @@
 | `./gradlew test` | runs the tests |
 | `./gradlew run` | sorts the files in `input/` |
 | `./gradlew demo` | serves the demo on http://localhost:8765 |
+| `./gradlew benchmark` | measures the sort and records the results shown on the site |
+| `./gradlew site` | builds the static demo in `build/site` |
+| `python3 tools/figures.py` | redraws the figures of `docs/images` |
 
 ## Input files
 
