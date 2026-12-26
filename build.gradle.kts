@@ -3,6 +3,7 @@ import java.time.Duration
 plugins {
     kotlin("jvm") version "2.5.0"
     application
+    id("me.champeau.jmh") version "0.7.4"
 }
 
 group = "br.sf"
@@ -52,6 +53,20 @@ tasks.register<JavaExec>("site") {
     classpath = sourceSets.main.get().runtimeClasspath
     mainClass = "br.com.sf.so.trab01.demo.SiteBuilderKt"
     args("build/site", "docs/images")
+}
+
+// ./gradlew jmh
+jmh {
+    jmhVersion = "1.37"
+    fork = 1
+    warmupIterations = 3
+    iterations = 5
+    warmup = "1s"
+    timeOnIteration = "1s"
+}
+
+tasks.named("jmh") {
+    timeout = Duration.ofMinutes(15)
 }
 
 tasks.test {

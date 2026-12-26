@@ -7,6 +7,19 @@ As mudanças relevantes do projeto ficam aqui. O formato segue o
 
 ## [Não lançado]
 
+### Adicionado
+
+- Comparação de quatro formas de preencher a lista, na demonstração e nos docs.
+- Benchmarks JMH (`./gradlew jmh`).
+
+### Alterado
+
+- O programa faz aquecimento e informa a mediana de 5 ordenações, com casas decimais.
+
+### Corrigido
+
+- Uma linha inválida para o programa, em vez de deixar os dados incompletos. Linhas em branco são ignoradas.
+
 ## [1.0.0] - 2026-12-25
 
 ### Adicionado

@@ -39,6 +39,9 @@ fun startDemoServer(port: Int, host: InetAddress = InetAddress.getLoopbackAddres
         )
         exchange.reply(200, "application/json", trace.toJson())
     }
+    server.createContext("/api/strategies") { exchange ->
+        exchange.reply(200, "application/json", strategyBenchmark().toJson())
+    }
     server.createContext("/api/benchmark") { exchange ->
         val size = exchange.query()["size"]?.toIntOrNull()?.takeIf { it in BENCHMARK_SIZES } ?: 100_000
         exchange.reply(200, "application/json", benchmark(size).toJson())

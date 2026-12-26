@@ -36,27 +36,13 @@ O programa agora lê 10 arquivos com 10 threads ao mesmo tempo, ordena com 1, 2,
 
 Resta uma diferença: o enunciado coloca os arquivos no diretório do programa, e o código os lê de `input/`.
 
-## Leitura e escrita
+## Leitura, medição e testes: feito
 
-- Uma linha inválida ou vazia encerra a thread de leitura com exceção, e o programa segue com dados parciais.
-- O lock é obtido uma vez por número. Ler cada arquivo em uma lista própria e juntá-las uma única vez reduz a disputa,
-  se a regra de "lista compartilhada" do enunciado ainda permitir.
-
-## Medição
-
-- Uma execução por valor, sem aquecimento: as primeiras incluem o tempo do compilador do Java (JIT). Usar aquecimento
-  e a mediana de várias execuções.
-- Usar `System.nanoTime()`; hoje ordenações curtas aparecem como 0 ou 1 ms.
-
-## Testes
-
-- Cobrir a leitura concorrente sob carga, com arquivos maiores.
+Uma linha inválida agora para o programa, o tempo informado é a mediana de 5 ordenações após aquecimento e há testes de
+leitura concorrente. O programa mantém um lock por número; as alternativas e seus tempos estão em
+[Conceitos de sistemas operacionais](os-concepts.pt-BR.md).
 
 ## Build e repositório
 
 - Remover os arquivos soltos `.idea/$CACHE_FILE$` e
   `.idea/$PRODUCT_WORKSPACE_FILE$`.
-
-## Ordem sugerida
-
-Primeiro a medição, depois os erros de leitura.

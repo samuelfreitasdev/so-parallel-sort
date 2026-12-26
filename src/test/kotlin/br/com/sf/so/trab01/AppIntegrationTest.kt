@@ -1,6 +1,7 @@
 package br.com.sf.so.trab01
 
 import org.junit.Assert.assertArrayEquals
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertThrows
 import org.junit.Rule
@@ -39,6 +40,19 @@ class AppIntegrationTest {
 
         assertThrows(FileNotFoundException::class.java) { run(1, input, output) }
 
+        assertFalse(output.exists())
+    }
+
+    @Test(timeout = 10_000)
+    fun invalidLineStopsTheProgramNamingTheFile() {
+        val input = folder.newFolder("input")
+        generateData(100, input)
+        inputFile(3, input).writeText("1\nabc\n")
+        val output = File(folder.root, "output.txt")
+
+        val error = assertThrows(NumberFormatException::class.java) { run(1, input, output) }
+
+        assertEquals("arquivo3.txt, line 2: \"abc\" is not an integer", error.message)
         assertFalse(output.exists())
     }
 

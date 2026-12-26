@@ -21,6 +21,7 @@
   <https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ForkJoinPool.html>
 - `ReentrantLock`:
   <https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html>
+- OpenJDK. *Java Microbenchmark Harness (JMH)*. <https://github.com/openjdk/jmh>
 
 ## Algoritmos
 

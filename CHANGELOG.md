@@ -7,6 +7,19 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Comparison of four ways of filling the list, in the demo and in the docs.
+- JMH benchmarks (`./gradlew jmh`).
+
+### Changed
+
+- The program warms up and reports the median of 5 sorts, with decimals.
+
+### Fixed
+
+- An invalid line stops the program instead of leaving the data incomplete. Blank lines are skipped.
+
 ## [1.0.0] - 2026-12-25
 
 ### Added
