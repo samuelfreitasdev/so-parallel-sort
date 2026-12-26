@@ -37,27 +37,13 @@ The program now reads 10 files with 10 threads at the same time, sorts with 1, 2
 One difference remains: the assignment places the files in the program's directory, and the code reads them from
 `input/`.
 
-## Reading and writing
+## Reading, measuring and tests: done
 
-- An invalid or empty line ends the reader thread with an exception, and the program goes on with partial data.
-- The lock is taken once per number. Reading each file into its own list and joining them once reduces contention, if
-  the assignment's "shared list" rule still allows it.
-
-## Measuring
-
-- One run per value, without warm-up: the first runs include the time of the Java compiler (JIT). Use warm-up and the
-  median of several runs.
-- Use `System.nanoTime()`; today short sorts show as 0 or 1 ms.
-
-## Tests
-
-- Cover concurrent reading under load with larger files.
+An invalid line now stops the program, the reported time is the median of 5 sorts after a warm-up and concurrent reading
+is tested. The program keeps one lock per number; the alternatives and their times are in
+[Operating system concepts](os-concepts.md).
 
 ## Build and repository
 
 - Remove the junk files `.idea/$CACHE_FILE$` and
   `.idea/$PRODUCT_WORKSPACE_FILE$`.
-
-## Suggested order
-
-Measuring first, then reading errors.

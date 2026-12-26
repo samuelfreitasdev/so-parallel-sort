@@ -36,6 +36,12 @@ então cada pedaço ordenado guarda uma amostra de um nó a cada 512. As amostra
 permitem achar cada corte com busca binária mais uma caminhada curta. Os pares de faixas são intercalados por threads
 diferentes e ligados em ordem.
 
+## Estratégias de leitura
+
+`data/ReadStrategy.kt` tem quatro formas de várias threads preencherem uma lista, usadas pela demonstração e pelos
+benchmarks. O programa mantém um lock por número, como o enunciado descreve. Uma linha em branco é ignorada; qualquer
+outra linha inválida para o programa, indicando o arquivo e a linha.
+
 ## Demonstração
 
 `./gradlew demo` inicia o `DemoServer`, feito com o `HttpServer` do JDK e acessível apenas neste computador. A página é
@@ -45,6 +51,7 @@ diferentes e ligados em ordem.
   programa, com pausas para as threads se sobreporem. O modo "sem lock" é um código à parte que força a condição de
   corrida.
 - `/api/benchmark` cronometra a ordenação sem gravar eventos, e os mesmos números em um array para comparar.
+- `/api/strategies` cronometra as quatro estratégias de leitura.
 
 `./gradlew site` grava a versão estática em `build/site`, com execuções gravadas e os resultados do
 `./gradlew benchmark`. O workflow `Site` a publica no GitHub Pages.

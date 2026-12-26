@@ -21,6 +21,9 @@
 | `./gradlew site` | gera a demonstração estática em `build/site` |
 | `python3 tools/figures.py` | redesenha as figuras de `docs/images` |
 
+`./gradlew jmh` (ou `make jmh`) roda os benchmarks JMH de `src/jmh/kotlin`, da ordenação e das estratégias de
+leitura. Leva alguns minutos.
+
 ## Docker e Make
 
 | Comando | O que faz | Precisa de |
