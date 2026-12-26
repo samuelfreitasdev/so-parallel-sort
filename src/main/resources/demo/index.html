@@ -225,6 +225,8 @@ CONCEPTS.alt = {
   pt: { 'shared-memory':'Threads compartilhando uma lista', 'race-condition':'Condição de corrida', 'fork-join':'Fork e join', 'speedup':'Tempo por número de threads' },
   en: { 'shared-memory':'Threads sharing a list', 'race-condition':'Race condition', 'fork-join':'Fork and join', 'speedup':'Time by thread count' }
 };
+// Permalinks to the lines of each concept, in the order of CONCEPTS
+const CODE = [[["App.kt:55-64","https://github.com/samuelfreitasdev/so-parallel-sort/blob/f304ca27de43cf1e306ec8adbc32ed2740f4544a/src/main/kotlin/br/com/sf/so/trab01/App.kt#L55-L64"],["ParallelMergeSort.kt:87-89","https://github.com/samuelfreitasdev/so-parallel-sort/blob/f304ca27de43cf1e306ec8adbc32ed2740f4544a/src/main/kotlin/br/com/sf/so/trab01/collection/sort/ParallelMergeSort.kt#L87-L89"]],[["App.kt:61","https://github.com/samuelfreitasdev/so-parallel-sort/blob/f304ca27de43cf1e306ec8adbc32ed2740f4544a/src/main/kotlin/br/com/sf/so/trab01/App.kt#L61"],["ParallelMergeSort.kt:33-37","https://github.com/samuelfreitasdev/so-parallel-sort/blob/f304ca27de43cf1e306ec8adbc32ed2740f4544a/src/main/kotlin/br/com/sf/so/trab01/collection/sort/ParallelMergeSort.kt#L33-L37"]],[["App.kt:56-61","https://github.com/samuelfreitasdev/so-parallel-sort/blob/f304ca27de43cf1e306ec8adbc32ed2740f4544a/src/main/kotlin/br/com/sf/so/trab01/App.kt#L56-L61"]],[["LinkedList.kt:14-17","https://github.com/samuelfreitasdev/so-parallel-sort/blob/f304ca27de43cf1e306ec8adbc32ed2740f4544a/src/main/kotlin/br/com/sf/so/trab01/collection/LinkedList.kt#L14-L17"],["Trace.kt:71-73","https://github.com/samuelfreitasdev/so-parallel-sort/blob/f304ca27de43cf1e306ec8adbc32ed2740f4544a/src/main/kotlin/br/com/sf/so/trab01/demo/Trace.kt#L71-L73"]],[["DataReader.kt:13","https://github.com/samuelfreitasdev/so-parallel-sort/blob/f304ca27de43cf1e306ec8adbc32ed2740f4544a/src/main/kotlin/br/com/sf/so/trab01/data/DataReader.kt#L13"]],[["App.kt:57","https://github.com/samuelfreitasdev/so-parallel-sort/blob/f304ca27de43cf1e306ec8adbc32ed2740f4544a/src/main/kotlin/br/com/sf/so/trab01/App.kt#L57"],["DataReader.kt:13","https://github.com/samuelfreitasdev/so-parallel-sort/blob/f304ca27de43cf1e306ec8adbc32ed2740f4544a/src/main/kotlin/br/com/sf/so/trab01/data/DataReader.kt#L13"]],[["App.kt:61","https://github.com/samuelfreitasdev/so-parallel-sort/blob/f304ca27de43cf1e306ec8adbc32ed2740f4544a/src/main/kotlin/br/com/sf/so/trab01/App.kt#L61"],["ParallelMergeSort.kt:34-37","https://github.com/samuelfreitasdev/so-parallel-sort/blob/f304ca27de43cf1e306ec8adbc32ed2740f4544a/src/main/kotlin/br/com/sf/so/trab01/collection/sort/ParallelMergeSort.kt#L34-L37"]],[["ParallelMergeSort.kt:76-89","https://github.com/samuelfreitasdev/so-parallel-sort/blob/f304ca27de43cf1e306ec8adbc32ed2740f4544a/src/main/kotlin/br/com/sf/so/trab01/collection/sort/ParallelMergeSort.kt#L76-L89"]],[["ParallelMergeSort.kt:50-57","https://github.com/samuelfreitasdev/so-parallel-sort/blob/f304ca27de43cf1e306ec8adbc32ed2740f4544a/src/main/kotlin/br/com/sf/so/trab01/collection/sort/ParallelMergeSort.kt#L50-L57"],["ParallelMergeSort.kt:76","https://github.com/samuelfreitasdev/so-parallel-sort/blob/f304ca27de43cf1e306ec8adbc32ed2740f4544a/src/main/kotlin/br/com/sf/so/trab01/collection/sort/ParallelMergeSort.kt#L76"]],[["SortedRun.kt:88-102","https://github.com/samuelfreitasdev/so-parallel-sort/blob/f304ca27de43cf1e306ec8adbc32ed2740f4544a/src/main/kotlin/br/com/sf/so/trab01/collection/sort/SortedRun.kt#L88-L102"]],[["SortedRun.kt:34-54","https://github.com/samuelfreitasdev/so-parallel-sort/blob/f304ca27de43cf1e306ec8adbc32ed2740f4544a/src/main/kotlin/br/com/sf/so/trab01/collection/sort/SortedRun.kt#L34-L54"]]];
 const STATIC = document.querySelector('meta[name=demo-mode]').content === 'static';
 const FIGURES = ['shared-memory', 'race-condition', 'fork-join', 'speedup'];
 const REFERENCES = [
@@ -252,7 +254,7 @@ function translate() {
   document.querySelectorAll('[data-t]').forEach(e => e.textContent = TEXT[lang][e.dataset.t]);
   $('lang').textContent = lang === 'pt' ? 'English' : 'Português';
   showResults();
-  $('concepts').replaceChildren(...CONCEPTS[lang].map(([name, meaning, use]) => {
+  $('concepts').replaceChildren(...CONCEPTS[lang].map(([name, meaning, use], index) => {
     const card = document.createElement('article');
     card.append(...[['h3', name], ['p', meaning], ['p', TEXT[lang].here + ' ' + use]].map(([tag, text]) => {
       const element = document.createElement(tag);
@@ -260,6 +262,14 @@ function translate() {
       return element;
     }));
     card.lastChild.className = 'muted';
+    const code = document.createElement('p');
+    CODE[index].forEach(([text, url]) => {
+      const link = document.createElement('a');
+      link.href = url;
+      link.textContent = text;
+      code.append(link, ' ');
+    });
+    card.append(code);
     return card;
   }));
   const suffix = lang === 'pt' ? '.pt-BR' : '';
