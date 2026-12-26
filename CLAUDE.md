@@ -36,6 +36,8 @@ Kotlin 2.5.0 · JDK 21 · Gradle 9.9.4 (Kotlin DSL) · JUnit 4.
 
 ## Comandos
 
+`make help` lista os alvos (build, demonstração, Docker). Ao mudar um comando, mude o Makefile.
+
 ```shell
 ./gradlew build   # compila e testa
 ./gradlew test

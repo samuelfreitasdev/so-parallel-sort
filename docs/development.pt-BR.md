@@ -21,6 +21,18 @@
 | `./gradlew site` | gera a demonstração estática em `build/site` |
 | `python3 tools/figures.py` | redesenha as figuras de `docs/images` |
 
+## Docker e Make
+
+| Comando | O que faz | Precisa de |
+|---|---|---|
+| `make help` | lista todos os alvos | |
+| `make up` / `make down` | inicia e para a demonstração em http://localhost:8765 | Docker |
+| `make docker-sort` | ordena `input/` em um contêiner, em `build/docker/output.txt` | Docker, JDK 21 para o `make data` |
+| `make data` / `make run` | gera os arquivos de entrada e os ordena | JDK 21 |
+| `make build` / `make demo` / `make site` | compila e testa, serve a demonstração, gera o site estático | JDK 21 |
+
+A porta da demonstração é publicada apenas neste computador. Outra porta: `DEMO_PORT=9000 make up`.
+
 ## Arquivos de entrada
 
 Um inteiro por linha, de `input/arquivo0.txt` a `input/arquivo9.txt` (10 arquivos). `input/` não é versionada. Um

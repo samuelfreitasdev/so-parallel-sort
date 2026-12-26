@@ -36,6 +36,12 @@ thread e o tempo por quantidade de threads.
 
 Depois abra http://localhost:8765.
 
+Com Docker e sem JDK:
+
+```bash
+make up
+```
+
 ## Documentação
 
 - [Conceitos de SO](docs/os-concepts.pt-BR.md): o que é aplicado e onde

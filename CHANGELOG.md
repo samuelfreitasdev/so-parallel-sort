@@ -11,6 +11,7 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- Dockerfile, Compose and Makefile.
 - Parallel merge, comparison with an array, static demo on GitHub Pages, figures and references.
 - Documentation in English and Portuguese, instructions for AI agents and community files.
 - CI on GitHub Actions and test timeouts.

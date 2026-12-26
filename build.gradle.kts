@@ -31,6 +31,13 @@ tasks.register<JavaExec>("demo") {
     mainClass = "br.com.sf.so.trab01.demo.DemoServerKt"
 }
 
+tasks.register<JavaExec>("generate") {
+    group = "application"
+    description = "Writes the input files"
+    classpath = sourceSets.main.get().runtimeClasspath
+    mainClass = "br.com.sf.so.trab01.AppDataGeneratorKt"
+}
+
 tasks.register<JavaExec>("benchmark") {
     group = "application"
     description = "Measures the sort and records the results used by the static site"

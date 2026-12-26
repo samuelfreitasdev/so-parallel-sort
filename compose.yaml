@@ -1,0 +1,24 @@
+services:
+  demo:
+    build: .
+    image: so-parallel-sort
+    ports:
+      - "127.0.0.1:${DEMO_PORT:-8765}:8765"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8765"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Runs the assignment itself: reads input/, sorts and writes build/docker/output.txt
+  sort:
+    image: so-parallel-sort
+    build: .
+    profiles: [sort]
+    user: "${UID:-10001}:${GID:-10001}"
+    working_dir: /work
+    volumes:
+      - ./build/docker:/work
+      - ./input:/work/input:ro
+    command: ["java", "-cp", "/app/lib/*", "br.com.sf.so.trab01.AppKt"]

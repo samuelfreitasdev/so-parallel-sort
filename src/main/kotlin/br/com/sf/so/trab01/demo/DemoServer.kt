@@ -9,9 +9,9 @@ import java.net.InetSocketAddress
 private const val DEFAULT_PORT = 8765
 private val FIGURES = File("docs/images")
 
-/** Serves the demo page, only to this computer. Requests are handled one at a time, so timings do not overlap. */
-fun startDemoServer(port: Int): HttpServer {
-    val server = HttpServer.create(InetSocketAddress(InetAddress.getLoopbackAddress(), port), 0)
+/** Serves the demo page, by default only to this computer. Requests are handled one at a time, so timings do not overlap. */
+fun startDemoServer(port: Int, host: InetAddress = InetAddress.getLoopbackAddress()): HttpServer {
+    val server = HttpServer.create(InetSocketAddress(host, port), 0)
 
     // The figures are the same files the docs use
     server.createContext("/images/") { exchange ->
@@ -70,6 +70,9 @@ private fun HttpExchange.reply(status: Int, type: String, body: String) {
 }
 
 fun main(args: Array<String>) {
-    val server = startDemoServer(args.firstOrNull()?.toInt() ?: DEFAULT_PORT)
+    val port = args.firstOrNull()?.toInt() ?: DEFAULT_PORT
+    // DEMO_HOST is set by the container image, where the loopback address is not reachable from outside
+    val host = System.getenv("DEMO_HOST")?.let(InetAddress::getByName) ?: InetAddress.getLoopbackAddress()
+    val server = startDemoServer(port, host)
     println("Demo on http://localhost:${server.address.port} (Ctrl+C to stop)")
 }
