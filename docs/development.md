@@ -26,6 +26,10 @@ strategies. It takes a few minutes.
 
 ## Docker and Make
 
+`make up` serves this page:
+
+![The demo page](images/demo.png)
+
 | Command | What it does | Needs |
 |---|---|---|
 | `make help` | lists every target | |

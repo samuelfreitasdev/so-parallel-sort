@@ -13,6 +13,8 @@
 
 ## Flow
 
+![From the ten files to the sorted output](images/flow.svg)
+
 `main`, in `App.kt`, runs the steps below for 1, 2, 4 ... 20 threads, and then prints a table of times.
 
 1. **Read.** Ten threads, one per file from `input/arquivo0.txt` to `arquivo9.txt`, run at the same time and push
@@ -34,11 +36,17 @@ A merge of 32,768 numbers or more is also parallel (`SortedRun.kt`). A list has 
 keeps a sample of one node in every 512. The samples give the values that divide the work and let each cut be found by
 binary search plus a short walk. The pairs of ranges are merged by different threads and linked in order.
 
+![Fork and join](images/fork-join.svg)
+
+![Parallel merge by ranges of values](images/parallel-merge.svg)
+
 ## Reading strategies
 
 `data/ReadStrategy.kt` has four ways for many threads to fill one list, used by the demo and the benchmarks. The
 program itself keeps one lock per number, as the assignment describes. A blank line is skipped; any other invalid line
 stops the program, naming the file and the line.
+
+![The producer and consumer strategy](images/producer-consumer.svg)
 
 ## Demo
 

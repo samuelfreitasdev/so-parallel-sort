@@ -117,7 +117,77 @@ def producer_consumer(t):
     return svg(215, t("Readers put numbers in a queue that one consumer empties", "Leitores põem números em uma fila que um consumidor esvazia"), body)
 
 
+def flow(t):
+    body = text(20, 28, t("From the files to the sorted output", "Dos arquivos à saída ordenada"), size=17)
+    for i in range(4):
+        y = 52 + i * 42
+        name = f"arquivo{i}.txt" if i < 3 else "arquivo9.txt"
+        body += box(20, y, 110, 30, name) + arrow(130, y + 15, 158, y + 15)
+        body += box(160, y, 90, 30, f"thread {i if i < 3 else 9}", [BLUE, GREEN, AMBER, RED][i]) + arrow(250, y + 15, 296, 130)
+    body += text(75, 172, "⋮", MUTED, "middle")
+    body += box(300, 110, t(110, 130), 40, t("linked list", "lista encadeada"))
+    end = t(410, 430)
+    body += arrow(end, 130, 462, 130) + box(465, 110, 110, 40, t("parallel sort", "ordenação"))
+    body += arrow(575, 130, 597, 130) + box(600, 110, 100, 40, "output.txt")
+    body += text(205, 240, t("1. read, under a lock", "1. leitura, com lock"), MUTED, "middle")
+    body += text(520, 240, t("2. sort (timed)", "2. ordenação (cronometrada)"), MUTED, "middle")
+    body += text(650, 175, t("3. write", "3. escrita"), MUTED, "middle")
+    return svg(260, t("Ten threads fill a list, which is sorted and written", "Dez threads preenchem uma lista, que é ordenada e gravada"), body)
+
+
+def parallel_merge(t):
+    body = text(20, 28, t("Parallel merge: cut both lists at the same values", "Intercalação paralela: cortar as duas listas nos mesmos valores"), size=17)
+    colors = [BLUE, GREEN, AMBER]
+    for y, name, ranges in ((60, "A", ["2  8  11", "25  31", "47  60  72"]), (110, "B", ["5  9", "19  22  38", "41  90"])):
+        body += text(35, y + 22, name, MUTED)
+        for i, values in enumerate(ranges):
+            body += box(60 + i * 215, y, 200, 34, values, colors[i])
+    for x in (267, 482):
+        body += f'<line x1="{x}" y1="48" x2="{x}" y2="156" stroke="{MUTED}" stroke-dasharray="5 4"/>\n'
+    body += text(267, 172, t("cut at 20", "corte em 20"), MUTED, "middle") + text(482, 172, t("cut at 40", "corte em 40"), MUTED, "middle")
+    for i, values in enumerate(["2  5  8  9  11", "19  22  25  31  38", "41  47  60  72  90"]):
+        x = 60 + i * 215
+        body += arrow(x + 100, 180, x + 100, 213) + text(x + 108, 201, f"thread {i}", MUTED, size=12)
+        body += box(x, 216, 200, 34, values, colors[i])
+    body += text(360, 280, t("The merged ranges are linked in order. The cut values come from a sample of each list.",
+                             "As faixas intercaladas são ligadas em ordem. Os valores de corte vêm de uma amostra de cada lista."), MUTED, "middle", 13)
+    return svg(300, t("Three threads merge three ranges of two sorted lists", "Três threads intercalam três faixas de duas listas ordenadas"), body)
+
+
+def bars(t, rows, top, y, value_format):
+    body = ""
+    for label, value, color in rows:
+        width = max(3, value / top * 340)
+        body += text(280, y + 17, label, anchor="end")
+        body += f'<rect x="292" y="{y}" width="{width:.1f}" height="24" rx="3" fill="{color}"/>\n'
+        number = value_format.format(value)
+        body += text(300 + width, y + 17, t(number, number.replace(".", ",")) + " ms", MUTED, size=13)
+        y += 34
+    return body
+
+
+def before_after(t):
+    body = text(20, 28, t("Sorting 110,011 numbers, before and after", "Ordenação de 110.011 números, antes e depois"), size=17)
+    body += bars(t, [(t("2019, 1 thread", "2019, 1 thread"), 16.7, "#a3a39c"), (t("2019, 20 threads", "2019, 20 threads"), 186.7, "#d9646e"),
+                     (t("now, 1 thread", "hoje, 1 thread"), 13.2, "#a3a39c"), (t("now, 20 threads", "hoje, 20 threads"), 4.7, "#2563a8")],
+                 186.7, 48, "{:.1f}")
+    return svg(200, t("With 20 threads the old code was 11 times slower than with one", "Com 20 threads o código antigo era 11 vezes mais lento que com uma"), body)
+
+
+def strategies(t):
+    data = json.loads((ROOT / "src/main/resources/demo/benchmark.json").read_text())
+    names = {"LIST_PER_THREAD": t("one list per thread", "uma lista por thread"),
+             "LOCK_PER_NUMBER": t("one lock per number", "um lock por número"),
+             "PRODUCER_CONSUMER": t("producer and consumer", "produtor e consumidor"),
+             "COMPARE_AND_SET": t("compare-and-set, no lock", "compare-and-set, sem lock")}
+    rows = sorted(data["strategies"], key=lambda r: r["millis"])
+    body = text(20, 28, t("10 threads, 1,000,000 numbers into one list", "10 threads, 1.000.000 de números em uma lista"), size=17)
+    body += bars(t, [(names[r["strategy"]], r["millis"], "#2563a8") for r in rows], rows[-1]["millis"], 48, "{:.1f}")
+    return svg(200, t("Sharing less is faster than removing the lock", "Compartilhar menos é mais rápido que tirar o lock"), body)
+
+
 OUT.mkdir(parents=True, exist_ok=True)
-for name, draw in (("shared-memory", shared_memory), ("race-condition", race_condition), ("fork-join", fork_join), ("speedup", speedup), ("producer-consumer", producer_consumer)):
+for name, draw in (("shared-memory", shared_memory), ("race-condition", race_condition), ("fork-join", fork_join), ("speedup", speedup), ("producer-consumer", producer_consumer),
+                   ("flow", flow), ("parallel-merge", parallel_merge), ("before-after", before_after), ("strategies", strategies)):
     for suffix, pick in (("", 0), (".pt-BR", 1)):
         (OUT / f"{name}{suffix}.svg").write_text(draw(lambda en, pt: (en, pt)[pick]))

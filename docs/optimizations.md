@@ -7,6 +7,10 @@ other items are still pending.
 
 ## Sorting: done
 
+![110,011 numbers before and after](images/before-after.svg)
+
+![Time by number of threads, list and array](images/speedup.svg)
+
 The sort uses an iterative merge, a pool with the number of threads asked for, a minimum piece size, the list length to
 find the middle and a parallel merge for large pieces.
 

@@ -26,6 +26,10 @@ leitura. Leva alguns minutos.
 
 ## Docker e Make
 
+`make up` serve esta página:
+
+![A página da demonstração](images/demo.pt-BR.png)
+
 | Comando | O que faz | Precisa de |
 |---|---|---|
 | `make help` | lista todos os alvos | |

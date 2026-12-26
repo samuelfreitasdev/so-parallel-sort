@@ -7,6 +7,10 @@ itens continuam pendentes.
 
 ## Ordenação: feito
 
+![110.011 números antes e depois](images/before-after.pt-BR.svg)
+
+![Tempo por número de threads, lista e array](images/speedup.pt-BR.svg)
+
 A ordenação usa intercalação com laço, um pool com a quantidade de threads pedida, tamanho mínimo de pedaço, o tamanho
 da lista para achar o meio e intercalação paralela para pedaços grandes.
 

@@ -11,6 +11,7 @@ As mudanças relevantes do projeto ficam aqui. O formato segue o
 
 - Comparação de quatro formas de preencher a lista, na demonstração e nos docs.
 - Benchmarks JMH (`./gradlew jmh`).
+- Figuras no README e na documentação.
 
 ### Alterado
 
