@@ -18,12 +18,24 @@ Este foi um trabalho de disciplina de 2019, depois modernizado. Ao medir, a orde
 
 | Problema encontrado | Correção | Resultado (máquina com 8 núcleos) |
 |---|---|---|
-| o "número de threads" era a profundidade da divisão, então 20 significava meio milhão de tarefas | um pool com exatamente N threads e um tamanho mínimo de pedaço | 110.011 números com 20 threads: de 186,7 ms para 4,7 ms |
+| o "número de threads" era a profundidade da divisão, então com 20 a lista era dividida até sobrar um número só: mais de cem mil tarefas | um pool com exatamente N threads e um tamanho mínimo de pedaço | 110.011 números com 20 threads: de 186,7 ms para 4,7 ms |
 | a intercalação recursiva estourava a pilha | intercalação com laço | 1.000.000 de números agora são ordenados |
 | a última intercalação rodava em uma única thread | intercalação paralela, que corta as duas listas por faixas de valores | 1.000.000 de números: 204 ms com 1 thread, 41 ms com 8 |
 
 Um array ordenado por `Arrays.parallelSort` ainda é cerca de 2,4 vezes mais rápido, mesmo pagando a cópia da lista para
 ele e de volta: seguir ponteiros custa caro para o cache do processador.
+
+![Com 20 threads o código antigo era 11 vezes mais lento que com uma; hoje é mais rápido](docs/images/before-after.pt-BR.svg)
+
+Preencher a lista rende outra lição: compartilhar menos foi melhor que tirar o lock. Veja os [conceitos de SO](docs/os-concepts.pt-BR.md).
+
+![Tempos de quatro formas de dez threads preencherem uma lista](docs/images/strategies.pt-BR.svg)
+
+## Como funciona
+
+![Dez threads leem dez arquivos para uma lista encadeada, que é ordenada em paralelo e gravada](docs/images/flow.pt-BR.svg)
+
+![A lista é dividida, ordenada por quatro threads e intercalada](docs/images/fork-join.pt-BR.svg)
 
 ## Demonstração
 

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200" width="720" height="200" font-family="system-ui,sans-serif" font-size="14" fill="#1c1c1a" role="img">
+<title>With 20 threads the old code was 11 times slower than with one</title>
+<rect width="720" height="200" fill="#fff"/>
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" fill="#66665f"/></marker></defs>
+<text x="20" y="28" fill="#1c1c1a" text-anchor="start" font-size="17">Sorting 110,011 numbers, before and after</text>
+<text x="280" y="65" fill="#1c1c1a" text-anchor="end" font-size="14">2019, 1 thread</text>
+<rect x="292" y="48" width="30.4" height="24" rx="3" fill="#a3a39c"/>
+<text x="330.4124263524371" y="65" fill="#66665f" text-anchor="start" font-size="13">16.7 ms</text>
+<text x="280" y="99" fill="#1c1c1a" text-anchor="end" font-size="14">2019, 20 threads</text>
+<rect x="292" y="82" width="340.0" height="24" rx="3" fill="#d9646e"/>
+<text x="640.0" y="99" fill="#66665f" text-anchor="start" font-size="13">186.7 ms</text>
+<text x="280" y="133" fill="#1c1c1a" text-anchor="end" font-size="14">now, 1 thread</text>
+<rect x="292" y="116" width="24.0" height="24" rx="3" fill="#a3a39c"/>
+<text x="324.03856454204606" y="133" fill="#66665f" text-anchor="start" font-size="13">13.2 ms</text>
+<text x="280" y="167" fill="#1c1c1a" text-anchor="end" font-size="14">now, 20 threads</text>
+<rect x="292" y="150" width="8.6" height="24" rx="3" fill="#2563a8"/>
+<text x="308.55918585966793" y="167" fill="#66665f" text-anchor="start" font-size="13">4.7 ms</text>
+</svg>

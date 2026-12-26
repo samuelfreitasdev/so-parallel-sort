@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200" width="720" height="200" font-family="system-ui,sans-serif" font-size="14" fill="#1c1c1a" role="img">
+<title>Compartilhar menos é mais rápido que tirar o lock</title>
+<rect width="720" height="200" fill="#fff"/>
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" fill="#66665f"/></marker></defs>
+<text x="20" y="28" fill="#1c1c1a" text-anchor="start" font-size="17">10 threads, 1.000.000 de números em uma lista</text>
+<text x="280" y="65" fill="#1c1c1a" text-anchor="end" font-size="14">uma lista por thread</text>
+<rect x="292" y="48" width="3.0" height="24" rx="3" fill="#2563a8"/>
+<text x="303" y="65" fill="#66665f" text-anchor="start" font-size="13">0,9 ms</text>
+<text x="280" y="99" fill="#1c1c1a" text-anchor="end" font-size="14">um lock por número</text>
+<rect x="292" y="82" width="20.7" height="24" rx="3" fill="#2563a8"/>
+<text x="320.7021875470298" y="99" fill="#66665f" text-anchor="start" font-size="13">20,4 ms</text>
+<text x="280" y="133" fill="#1c1c1a" text-anchor="end" font-size="14">produtor e consumidor</text>
+<rect x="292" y="116" width="75.0" height="24" rx="3" fill="#2563a8"/>
+<text x="374.9741975840278" y="133" fill="#66665f" text-anchor="start" font-size="13">74,0 ms</text>
+<text x="280" y="167" fill="#1c1c1a" text-anchor="end" font-size="14">compare-and-set, sem lock</text>
+<rect x="292" y="150" width="340.0" height="24" rx="3" fill="#2563a8"/>
+<text x="640.0" y="167" fill="#66665f" text-anchor="start" font-size="13">335,6 ms</text>
+</svg>

@@ -74,6 +74,8 @@ núcleos.
 O que mais ajuda é compartilhar menos. Tirar o lock não ajudou: com dez threads escrevendo no mesmo ponto, o
 compare-and-set falha e repete o tempo todo, e o início da lista fica passando entre os caches dos núcleos.
 
+![Tempos das quatro formas de preencher a lista](images/strategies.pt-BR.svg)
+
 ![Produtor e consumidor](images/producer-consumer.pt-BR.svg)
 
 ## Por que não há deadlock

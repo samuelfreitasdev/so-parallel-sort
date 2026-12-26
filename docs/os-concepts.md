@@ -72,6 +72,8 @@ Ten threads insert 100,000 numbers each, already in memory, into one list. Media
 Sharing less is what helps most. Removing the lock did not: with ten threads writing to the same spot, compare-and-set
 keeps failing and trying again, and the head of the list keeps moving between the caches of the cores.
 
+![Times of the four ways of filling the list](images/strategies.svg)
+
 ![Producer and consumer](images/producer-consumer.svg)
 
 ## Why there is no deadlock

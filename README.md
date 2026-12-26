@@ -18,12 +18,24 @@ This was a 2019 course assignment, later modernized. Measuring it showed that th
 
 | Problem found | Fix | Result (8-core machine) |
 |---|---|---|
-| the "number of threads" was the depth of the split, so 20 meant half a million tasks | a pool with exactly N threads and a minimum piece size | 110,011 numbers with 20 threads: 186.7 ms to 4.7 ms |
+| the "number of threads" was the depth of the split, so with 20 the list was split down to single numbers: more than a hundred thousand tasks | a pool with exactly N threads and a minimum piece size | 110,011 numbers with 20 threads: 186.7 ms to 4.7 ms |
 | the recursive merge overflowed the stack | a merge loop | 1,000,000 numbers now sort |
 | the last merge ran on a single thread | a parallel merge that cuts both lists by ranges of values | 1,000,000 numbers: 204 ms with 1 thread, 41 ms with 8 |
 
 An array sorted by `Arrays.parallelSort` is still about 2.4 times faster, even paying to copy the list to it and back:
 following pointers is expensive for the processor cache.
+
+![With 20 threads the old code was 11 times slower than with one; now it is faster](docs/images/before-after.svg)
+
+Filling the list has a lesson of its own: sharing less beat removing the lock. See [OS concepts](docs/os-concepts.md).
+
+![Times of four ways for ten threads to fill one list](docs/images/strategies.svg)
+
+## How it works
+
+![Ten threads read ten files into a linked list, which is sorted in parallel and written](docs/images/flow.svg)
+
+![The list is split, sorted by four threads and merged](docs/images/fork-join.svg)
 
 ## Demo
 

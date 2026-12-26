@@ -13,6 +13,8 @@
 
 ## Fluxo
 
+![Dos dez arquivos à saída ordenada](images/flow.pt-BR.svg)
+
 O `main`, em `App.kt`, executa os passos abaixo com 1, 2, 4 ... 20 threads e depois imprime uma tabela de tempos.
 
 1. **Leitura.** Dez threads, uma por arquivo de `input/arquivo0.txt` a `arquivo9.txt`, rodam ao mesmo tempo e inserem
@@ -36,11 +38,17 @@ então cada pedaço ordenado guarda uma amostra de um nó a cada 512. As amostra
 permitem achar cada corte com busca binária mais uma caminhada curta. Os pares de faixas são intercalados por threads
 diferentes e ligados em ordem.
 
+![Fork e join](images/fork-join.pt-BR.svg)
+
+![Intercalação paralela por faixas de valores](images/parallel-merge.pt-BR.svg)
+
 ## Estratégias de leitura
 
 `data/ReadStrategy.kt` tem quatro formas de várias threads preencherem uma lista, usadas pela demonstração e pelos
 benchmarks. O programa mantém um lock por número, como o enunciado descreve. Uma linha em branco é ignorada; qualquer
 outra linha inválida para o programa, indicando o arquivo e a linha.
+
+![A estratégia de produtor e consumidor](images/producer-consumer.pt-BR.svg)
 
 ## Demonstração
 
