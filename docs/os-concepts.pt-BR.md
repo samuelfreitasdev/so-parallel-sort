@@ -72,7 +72,9 @@ núcleos.
 | Compare-and-set, sem lock | cada inserção repete até conseguir trocar o início | 336 ms |
 
 O que mais ajuda é compartilhar menos. Tirar o lock não ajudou: com dez threads escrevendo no mesmo ponto, o
-compare-and-set falha e repete o tempo todo, e o início da lista fica passando entre os caches dos núcleos.
+compare-and-set falha e repete o tempo todo. Em uma medição à parte, falhou cerca de 3,9 vezes por número com 10
+threads, e inserir um milhão de números foi de 9,9 ms com uma thread para 368 ms. Parte do custo provavelmente é o
+início da lista passando entre os caches dos núcleos.
 
 ![Tempos das quatro formas de preencher a lista](images/strategies.pt-BR.svg)
 

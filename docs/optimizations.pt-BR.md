@@ -2,8 +2,8 @@
 
 # Otimizações
 
-O build (Gradle 9.9.4, Kotlin 2.5.0, JDK 21), a ordenação e as diferenças para o enunciado já foram feitos. Os demais
-itens continuam pendentes.
+O build (Gradle 9.9.4, Kotlin 2.5.0, JDK 21), a ordenação e as diferenças para o enunciado já foram feitos. Não há
+itens pendentes.
 
 ## Ordenação: feito
 
@@ -38,15 +38,10 @@ uma lista encadeada, então ela fica; a comparação mostra quanto isso custa.
 O programa agora lê 10 arquivos com 10 threads ao mesmo tempo, ordena com 1, 2, 4 ... 20 threads e grava
 `output.txt`. O gerador grava 10 arquivos com exatamente a quantidade de valores pedida.
 
-Resta uma diferença: o enunciado coloca os arquivos no diretório do programa, e o código os lê de `input/`.
+Os arquivos são lidos do diretório do programa, como no enunciado, ou de `input/` quando não estão lá.
 
 ## Leitura, medição e testes: feito
 
 Uma linha inválida agora para o programa, o tempo informado é a mediana de 5 ordenações após aquecimento e há testes de
 leitura concorrente. O programa mantém um lock por número; as alternativas e seus tempos estão em
 [Conceitos de sistemas operacionais](os-concepts.pt-BR.md).
-
-## Build e repositório
-
-- Remover os arquivos soltos `.idea/$CACHE_FILE$` e
-  `.idea/$PRODUCT_WORKSPACE_FILE$`.

@@ -112,6 +112,7 @@ gradle-app.setting
 
 
 input/**
+/arquivo*.txt
 
 # Program output
 output.txt

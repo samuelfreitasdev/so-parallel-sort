@@ -42,7 +42,8 @@ The demo port is published only to this computer. Another port: `DEMO_PORT=9000 
 
 ## Input files
 
-One integer per line, in `input/arquivo0.txt` to `input/arquivo9.txt` (10 files). `input/` is not versioned. A missing
+One integer per line, in `input/arquivo0.txt` to `input/arquivo9.txt` (10 files). `input/` is not versioned. As the assignment describes, files placed in the project folder itself
+(`arquivo0.txt` and the others next to `build.gradle.kts`) are used instead. A missing
 file stops the program with `FileNotFoundException`.
 
 ## Tests
