@@ -16,6 +16,7 @@
 | `./gradlew build` | compiles and tests |
 | `./gradlew test` | runs the tests |
 | `./gradlew run` | sorts the files in `input/` |
+| `./gradlew demo` | serves the demo on http://localhost:8765 |
 
 ## Input files
 
@@ -31,6 +32,7 @@ file stops the program with `FileNotFoundException`.
 | `DataReaderTest`, `DataWriterTest` | unit | reading, writing and invalid lines |
 | `AppDataGeneratorTest` | unit | files and amount of numbers generated |
 | `AppIntegrationTest` | integration | generated files to sorted output, and a missing input file |
+| `DemoTest` | demo | recorded events and server answers |
 | `OperatingSystemConceptsTest` | concepts | mutual exclusion, race condition avoided by the lock, `join` and the thread pool limit |
 
 The tests write only to temporary folders.

@@ -31,6 +31,16 @@ uma thread (ou 0), a lista toda é ordenada sem pool.
 A intercalação é um laço, então a pilha só cresce com a profundidade da divisão (cerca de 20 níveis para um milhão de
 números).
 
+## Demonstração
+
+`./gradlew demo` inicia o `DemoServer`, feito com o `HttpServer` do JDK e acessível apenas neste computador. A página é
+`resources/demo/index.html`.
+
+- `/api/trace` faz uma leitura e ordenação pequenas e devolve o que cada thread fez. Usa o `readInto` e a ordenação do
+  programa, com pausas para as threads se sobreporem. O modo "sem lock" é um código à parte que força a condição de
+  corrida.
+- `/api/benchmark` cronometra a ordenação sem gravar eventos.
+
 ## Dados
 
 `LinkedList` é uma lista simplesmente encadeada com `push` (insere no início) e `size`. Não é segura para threads: quem

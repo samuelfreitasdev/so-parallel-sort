@@ -64,10 +64,10 @@ class OperatingSystemConceptsTest {
             val random = Random(42)
             repeat(200_000) { list.push(random.nextInt()) }
 
-            ParallelMergeSort.sort(list, threads) { pool ->
+            ParallelMergeSort.sort(list, threads, { pool ->
                 created.incrementAndGet()
                 ForkJoinPool.defaultForkJoinWorkerThreadFactory.newThread(pool)
-            }
+            })
 
             assertTrue("threads=$threads created=${created.get()}", created.get() in 1..threads)
         }

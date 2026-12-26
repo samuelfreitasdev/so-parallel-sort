@@ -8,8 +8,20 @@
 Operating Systems course assignment: read integers from several files into a linked list, sort it in parallel, measure
 the sorting time for different thread counts and write the result to a file. Written in Kotlin.
 
+## Demo
+
+A local page that shows the reading with the lock (and the race condition without it), the parallel sort thread by
+thread and the time per thread count.
+
+```bash
+./gradlew demo
+```
+
+Then open http://localhost:8765.
+
 ## Documentation
 
+- [Operating system concepts](docs/os-concepts.md): what is applied and where
 - [Architecture](docs/architecture.md): how the program works
 - [Development](docs/development.md): requirements, commands and tests
 - [Optimizations](docs/optimizations.md): what was fixed and what is still pending, with measurements

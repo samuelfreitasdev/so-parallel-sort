@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parallel sort demo</title>
+<style>
+  :root { --bg:#f6f6f4; --card:#fff; --text:#1c1c1a; --muted:#66665f; --line:#ddddd6; --accent:#2563a8; --cell:#ecece7 }
+  @media (prefers-color-scheme: dark) { :root { --bg:#171716; --card:#222220; --text:#ececea; --muted:#a3a39c; --line:#383835; --accent:#6ba6e8; --cell:#2f2f2c } }
+  body { font:15px/1.5 system-ui,sans-serif; background:var(--bg); color:var(--text); margin:0 auto; padding:16px; max-width:960px }
+  section { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:16px }
+  h1 { font-size:22px } h2 { font-size:16px; margin:0 0 8px }
+  .row { display:flex; gap:16px; flex-wrap:wrap; align-items:center }
+  button,select { font:inherit; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:6px 12px; cursor:pointer }
+  button.primary { background:var(--accent); border-color:var(--accent); color:var(--card) }
+  .muted { color:var(--muted); font-size:13px }
+  .threads { display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:4px; text-align:center }
+  .threads div { background:var(--cell); border-radius:6px; padding:6px 0; border:2px solid transparent }
+  .threads .holds { border-color:var(--accent); font-weight:600 }
+  .threads .waits { border-style:dashed; border-color:var(--muted) }
+  .cells { display:flex; flex-wrap:wrap; gap:3px; margin-top:8px; min-height:30px }
+  .cells span { background:var(--cell); border-radius:4px; min-width:26px; text-align:center; padding:3px 2px; font-size:13px; font-variant-numeric:tabular-nums }
+  .legend span { display:inline-block; border-radius:4px; padding:0 8px; margin-right:6px; color:#111 }
+  .bars { display:flex; gap:6px; align-items:flex-end; height:180px; margin-top:12px }
+  .bars div { flex:1; display:flex; flex-direction:column; justify-content:flex-end; height:100%; text-align:center; font-size:12px }
+  .bars i { display:block; background:var(--accent); border-radius:4px 4px 0 0 }
+  .concepts { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:8px }
+  .concepts article { background:var(--cell); border-radius:8px; padding:10px 12px }
+  .concepts h3 { font-size:14px; margin:0 0 4px }
+  .concepts p { margin:0 0 4px; font-size:13px }
+</style>
+</head>
+<body>
+<div class="row" style="justify-content:space-between">
+  <h1 data-t="title"></h1>
+  <button id="lang"></button>
+</div>
+
+<section class="row">
+  <label><span data-t="perFile"></span> <select id="perFile"><option>2</option><option selected>3</option><option>4</option><option>6</option></select></label>
+  <label>Threads <select id="threads"><option>1</option><option>2</option><option selected>4</option><option>8</option></select></label>
+  <label><input type="checkbox" id="lock" checked> <span data-t="useLock"></span></label>
+  <label><span data-t="speed"></span> <select id="speed"><option value="300">0.5x</option><option value="150" selected>1x</option><option value="50">3x</option></select></label>
+  <button class="primary" id="run" data-t="run"></button>
+</section>
+
+<section>
+  <h2 data-t="readTitle"></h2>
+  <div class="threads" id="readers"></div>
+  <p class="muted" data-t="readHelp"></p>
+  <div class="cells" id="list"></div>
+  <p id="readResult" aria-live="polite"></p>
+</section>
+
+<section>
+  <h2 data-t="sortTitle"></h2>
+  <p class="muted" data-t="sortHelp"></p>
+  <div class="legend" id="legend"></div>
+  <div class="cells" id="sorted"></div>
+  <p id="sortStep" class="muted" aria-live="polite"></p>
+</section>
+
+<section>
+  <h2 data-t="benchTitle"></h2>
+  <div class="row">
+    <label><span data-t="size"></span> <select id="size"><option value="10000">10.000</option><option value="100000" selected>100.000</option><option value="1000000">1.000.000</option></select></label>
+    <button id="bench" data-t="measure"></button>
+    <span id="benchStatus" class="muted" aria-live="polite"></span>
+  </div>
+  <div class="bars" id="bars"></div>
+  <p class="muted" data-t="benchHelp"></p>
+</section>
+
+<section>
+  <h2 data-t="conceptsTitle"></h2>
+  <div class="concepts" id="concepts"></div>
+</section>
+
+<script>
+const TEXT = {
+  pt: { title:'Ordenação paralela de uma lista encadeada', perFile:'Números por arquivo', useLock:'Usar lock', speed:'Velocidade',
+    run:'Executar', readTitle:'1. Leitura: 10 threads, 1 lista', readHelp:'Borda cheia: a thread que acabou de inserir com o lock. Tracejada: esperando o lock.',
+    sortTitle:'2. Ordenação: dividir, ordenar e intercalar', sortHelp:'Cada cor é uma thread. Ela pinta o trecho que ordenou ou intercalou.',
+    benchTitle:'3. Desempenho', conceptsTitle:'Conceitos de sistemas operacionais aplicados', here:'Aqui:', size:'Tamanho da lista', measure:'Medir', benchHelp:'Mediana de 5 execuções após aquecimento, sem gravar eventos. Milissegundos por número de threads.',
+    ok:'Os {0} números estão na lista.', lost:'Condição de corrida: {1} de {0} números se perderam. Sem lock, as threads leram o mesmo início da lista (intercalação forçada para sempre aparecer).',
+    piece:'Thread {0} ordenou as posições {1} a {2}', merge:'Thread {0} intercalou as posições {1} a {2}', measuring:'Medindo...', failed:'O servidor não respondeu. Confira se `./gradlew demo` está rodando.' },
+  en: { title:'Parallel sort of a linked list', perFile:'Numbers per file', useLock:'Use the lock', speed:'Speed',
+    run:'Run', readTitle:'1. Reading: 10 threads, 1 list', readHelp:'Solid border: the thread that just inserted, holding the lock. Dashed: waiting for the lock.',
+    sortTitle:'2. Sorting: split, sort and merge', sortHelp:'Each color is a thread. It paints the range it sorted or merged.',
+    benchTitle:'3. Performance', conceptsTitle:'Operating system concepts applied', here:'Here:', size:'List size', measure:'Measure', benchHelp:'Median of 5 runs after warm-up, recording no events. Milliseconds per thread count.',
+    ok:'All {0} numbers are in the list.', lost:'Race condition: {1} of {0} numbers were lost. Without the lock, the threads read the same head of the list (interleaving forced so it always shows).',
+    piece:'Thread {0} sorted positions {1} to {2}', merge:'Thread {0} merged positions {1} to {2}', measuring:'Measuring...', failed:'The server did not answer. Check that `./gradlew demo` is running.' }
+};
+// [name, what it means, in this project], the same content as docs/os-concepts*.md
+const CONCEPTS = {
+ "pt": [
+  [
+   "Processo e threads",
+   "um processo é um programa em execução; suas threads compartilham a memória dele",
+   "um processo da JVM, com 10 threads de leitura e até 20 de ordenação"
+  ],
+  [
+   "Concorrência e paralelismo",
+   "concorrência são tarefas em andamento ao mesmo tempo; paralelismo é executá-las no mesmo instante em vários núcleos",
+   "os leitores disputam uma lista; a ordenação divide o trabalho entre os núcleos"
+  ],
+  [
+   "Memória compartilhada",
+   "as threads se comunicam lendo e escrevendo os mesmos dados",
+   "todos os leitores inserem na mesma lista encadeada"
+  ],
+  [
+   "Condição de corrida",
+   "o resultado depende da ordem em que as threads acabam executando",
+   "duas threads leem o mesmo início da lista e um número se perde"
+  ],
+  [
+   "Seção crítica e exclusão mútua",
+   "um trecho que só uma thread por vez pode executar, protegido por um lock",
+   "list.push roda sob um ReentrantLock"
+  ],
+  [
+   "Bloqueio",
+   "a thread que espera é suspensa em vez de gastar processador",
+   "os leitores esperam o lock; o ReentrantLock os suspende"
+  ],
+  [
+   "Sincronização com join",
+   "uma thread espera outras terminarem e então enxerga o que escreveram",
+   "a ordenação só começa quando todos os leitores terminam; cada tarefa faz join da outra metade"
+  ],
+  [
+   "Pool de threads e roubo de tarefas",
+   "um conjunto fixo de threads executa muitas tarefas; uma thread ociosa pega trabalho de outra ocupada",
+   "ForkJoinPool com N threads e 4 pedaços por thread"
+  ],
+  [
+   "Custo do paralelismo",
+   "criar threads, escaloná-las e alternar entre elas leva tempo",
+   "com 10.000 números, mais threads não trazem ganho"
+  ],
+  [
+   "Lei de Amdahl",
+   "a parte que continua serial limita o ganho total",
+   "a última intercalação é feita por uma única thread"
+  ],
+  [
+   "Pilha de chamadas",
+   "cada thread tem uma pilha limitada para as chamadas pendentes",
+   "a antiga intercalação recursiva a estourava; agora é um laço"
+  ]
+ ],
+ "en": [
+  [
+   "Process and threads",
+   "a process is a running program; its threads share its memory",
+   "one JVM process, with 10 reader threads and up to 20 sorting threads"
+  ],
+  [
+   "Concurrency and parallelism",
+   "concurrency is tasks in progress at the same time; parallelism is running them at the same instant on several cores",
+   "the readers compete for one list; the sort splits work between cores"
+  ],
+  [
+   "Shared memory",
+   "threads communicate by reading and writing the same data",
+   "every reader inserts into the same linked list"
+  ],
+  [
+   "Race condition",
+   "the result depends on the order in which threads happen to run",
+   "two threads read the same head of the list and one number is lost"
+  ],
+  [
+   "Critical section and mutual exclusion",
+   "a stretch of code only one thread may run at a time, guarded by a lock",
+   "list.push runs under a ReentrantLock"
+  ],
+  [
+   "Blocking",
+   "a waiting thread is suspended instead of spending processor time",
+   "readers wait for the lock; ReentrantLock parks them"
+  ],
+  [
+   "Synchronization with join",
+   "a thread waits for others to finish and then sees what they wrote",
+   "the sort starts only after every reader ends; each task joins its other half"
+  ],
+  [
+   "Thread pool and work stealing",
+   "a fixed set of threads runs many tasks; an idle thread takes work from a busy one",
+   "ForkJoinPool with N threads and 4 pieces per thread"
+  ],
+  [
+   "Cost of parallelism",
+   "creating threads, scheduling and switching between them takes time",
+   "with 10,000 numbers, more threads bring no gain"
+  ],
+  [
+   "Amdahl's law",
+   "the part that stays serial limits the total speedup",
+   "the last merge is done by a single thread"
+  ],
+  [
+   "Call stack",
+   "each thread has a limited stack for its pending calls",
+   "the old recursive merge overflowed it; now it is a loop"
+  ]
+ ]
+};
+const COLORS = ['#9cc7f2','#a5dfb4','#f6cf85','#f2aeb4','#cbb8f0','#9fdcd8','#e6c3a3','#d5df8f'];
+const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const format = (text, ...values) => text.replace(/\{(\d)\}/g, (_, i) => values[i]);
+let lang = 'pt', run = 0, lastRead = null, lastStep = null;
+
+// Kept as data, so they can be written again when the language changes
+function showResults() {
+  const t = TEXT[lang];
+  $('readResult').textContent = !lastRead ? '' : format(lastRead.lost ? t.lost : t.ok, lastRead.expected, lastRead.lost);
+  $('sortStep').textContent = !lastStep ? '' : format(lastStep.merged ? t.merge : t.piece,
+    lastStep.thread, lastStep.offset + 1, lastStep.offset + lastStep.values.length);
+}
+
+function translate() {
+  document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+  document.querySelectorAll('[data-t]').forEach(e => e.textContent = TEXT[lang][e.dataset.t]);
+  $('lang').textContent = lang === 'pt' ? 'English' : 'Português';
+  showResults();
+  $('concepts').replaceChildren(...CONCEPTS[lang].map(([name, meaning, use]) => {
+    const card = document.createElement('article');
+    card.append(...[['h3', name], ['p', meaning], ['p', TEXT[lang].here + ' ' + use]].map(([tag, text]) => {
+      const element = document.createElement(tag);
+      element.textContent = text;
+      return element;
+    }));
+    card.lastChild.className = 'muted';
+    return card;
+  }));
+}
+function cell(parent, text) {
+  const span = document.createElement('span');
+  span.textContent = text;
+  return parent.appendChild(span);
+}
+for (let i = 0; i < 10; i++) $('readers').appendChild(document.createElement('div')).textContent = 'T' + i;
+
+async function get(url) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(response.status);
+  return response.json();
+}
+
+$('run').onclick = async () => {
+  const current = ++run;
+  const t = () => TEXT[lang];
+  ['list','sorted','legend'].forEach(id => $(id).replaceChildren());
+  lastRead = lastStep = null;
+  showResults();
+  let trace;
+  try {
+    trace = await get(`/api/trace?perFile=${$('perFile').value}&threads=${$('threads').value}&lock=${$('lock').checked}`);
+  } catch (e) { $('readResult').textContent = t().failed; return; }
+
+  const readers = [...$('readers').children];
+  readers.forEach(r => r.className = '');
+  for (const event of trace.read) {
+    if (current !== run) return;
+    const reader = readers[event.thread];
+    if (event.value === null) { reader.className = 'waits'; continue; }
+    readers.forEach(r => r.classList.remove('holds'));
+    reader.className = 'holds';
+    if ($('lock').checked) $('list').prepend(cell($('list'), event.value));
+    await sleep(+$('speed').value / 2);
+  }
+  readers.forEach(r => r.className = '');
+  $('list').replaceChildren();
+  trace.list.forEach(v => cell($('list'), v));
+  lastRead = { expected: trace.expected, lost: trace.expected - trace.list.length };
+  showResults();
+
+  const cells = trace.list.map(v => cell($('sorted'), v));
+  [...new Set(trace.sort.map(s => s.thread))].sort().forEach(id => cell($('legend'), 'Thread ' + id).style.background = COLORS[id % 8]);
+  for (const step of trace.sort) {
+    await sleep(+$('speed').value * 4);
+    if (current !== run) return;
+    step.values.forEach((value, i) => {
+      cells[step.offset + i].textContent = value;
+      cells[step.offset + i].style.background = COLORS[step.thread % 8];
+      cells[step.offset + i].style.color = '#111';
+    });
+    lastStep = step;
+    showResults();
+  }
+};
+
+$('bench').onclick = async () => {
+  $('bench').disabled = true;
+  $('benchStatus').textContent = TEXT[lang].measuring;
+  try {
+    const rows = await get('/api/benchmark?size=' + $('size').value);
+    const max = Math.max(...rows.map(r => r.millis));
+    $('bars').replaceChildren(...rows.map(r => {
+      const column = document.createElement('div'), value = document.createElement('span'), bar = document.createElement('i'), label = document.createElement('span');
+      value.textContent = r.millis.toFixed(1);
+      bar.style.height = Math.max(2, r.millis / max * 130) + 'px';
+      label.textContent = r.threads;
+      column.append(value, bar, label);
+      return column;
+    }));
+    $('benchStatus').textContent = '';
+  } catch (e) { $('benchStatus').textContent = TEXT[lang].failed; }
+  $('bench').disabled = false;
+};
+
+$('lang').onclick = () => { lang = lang === 'pt' ? 'en' : 'pt'; translate(); };
+translate();
+</script>
+</body>
+</html>
