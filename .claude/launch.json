@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "demo", "runtimeExecutable": "./gradlew", "runtimeArgs": ["demo", "--no-daemon", "-q"], "port": 8765 }
+  ]
+}

@@ -1,0 +1,66 @@
+package br.com.sf.so.trab01.demo
+
+import com.sun.net.httpserver.HttpExchange
+import com.sun.net.httpserver.HttpServer
+import java.net.InetAddress
+import java.net.InetSocketAddress
+
+private const val DEFAULT_PORT = 8765
+private val BENCHMARK_SIZES = setOf(10_000, 100_000, 1_000_000)
+
+/** Serves the demo page, only to this computer. Requests are handled one at a time, so timings do not overlap. */
+fun startDemoServer(port: Int): HttpServer {
+    val server = HttpServer.create(InetSocketAddress(InetAddress.getLoopbackAddress(), port), 0)
+
+    server.createContext("/") { exchange ->
+        if (exchange.requestURI.path != "/") {
+            exchange.reply(404, "text/plain", "not found")
+        } else {
+            val page = object {}.javaClass.getResource("/demo/index.html")!!.readText()
+            exchange.reply(200, "text/html", page)
+        }
+    }
+    server.createContext("/api/trace") { exchange ->
+        val query = exchange.query()
+        val trace = trace(
+            perFile = query["perFile"]?.toIntOrNull()?.coerceIn(1, 6) ?: 3,
+            threads = query["threads"]?.toIntOrNull()?.coerceIn(1, 8) ?: 4,
+            useLock = query["lock"] != "false"
+        )
+        exchange.reply(200, "application/json", trace.toJson())
+    }
+    server.createContext("/api/benchmark") { exchange ->
+        val size = exchange.query()["size"]?.toIntOrNull()?.takeIf { it in BENCHMARK_SIZES } ?: 100_000
+        val rows = benchmark(size).joinToString(",") { (threads, millis) -> """{"threads":$threads,"millis":$millis}""" }
+        exchange.reply(200, "application/json", "[$rows]")
+    }
+
+    server.start()
+    return server
+}
+
+// Only numbers and booleans, so no escaping is needed
+private fun Trace.toJson(): String {
+    val reads = read.joinToString(",") { """{"thread":${it.thread},"value":${it.value}}""" }
+    val sorts = sort.joinToString(",") {
+        """{"thread":${it.thread},"merged":${it.merged},"offset":${it.offset},"values":${it.values}}"""
+    }
+    return """{"expected":$expected,"read":[$reads],"list":$list,"sort":[$sorts]}"""
+}
+
+private fun HttpExchange.query(): Map<String, String> =
+    requestURI.query.orEmpty().split("&").filter { "=" in it }.associate {
+        it.substringBefore("=") to it.substringAfter("=")
+    }
+
+private fun HttpExchange.reply(status: Int, type: String, body: String) {
+    val bytes = body.toByteArray()
+    responseHeaders.add("Content-Type", "$type; charset=utf-8")
+    sendResponseHeaders(status, bytes.size.toLong())
+    responseBody.use { it.write(bytes) }
+}
+
+fun main(args: Array<String>) {
+    val server = startDemoServer(args.firstOrNull()?.toInt() ?: DEFAULT_PORT)
+    println("Demo on http://localhost:${server.address.port} (Ctrl+C to stop)")
+}

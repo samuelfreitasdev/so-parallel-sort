@@ -4,6 +4,10 @@ Guia para agentes de IA neste repositório. Leia também a [arquitetura](docs/ar
 [guia de desenvolvimento](docs/development.pt-BR.md) e as [otimizações pendentes](docs/optimizations.pt-BR.md).
 Regras por assunto ficam em `.claude/rules/`.
 
+## Documentação dos conceitos
+
+Os conceitos de SO estão em `docs/os-concepts*.md` e repetidos em `CONCEPTS` na página da demonstração. Mude os dois.
+
 ## O que é
 
 **so-parallel-sort**: trabalho da disciplina de Sistemas Operacionais. Lê inteiros de vários arquivos para uma lista
@@ -22,6 +26,7 @@ Kotlin 2.5.0 · JDK 21 · Gradle 9.9.4 (Kotlin DSL) · JUnit 4.
 | `AppDataGenerator.kt` | Gera os arquivos de `input/` |
 | `collection/LinkedList.kt` | Lista encadeada própria |
 | `collection/sort/ParallelMergeSort.kt` | Merge sort com `RecursiveTask` |
+| `demo/` | Servidor e gravação de eventos da demonstração (`./gradlew demo`) |
 | `data/` | Extensões de leitura (`readInto`) e escrita (`writeTo`) |
 
 ## Comandos

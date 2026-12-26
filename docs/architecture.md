@@ -30,6 +30,15 @@ thread (or 0) the whole list is sorted without a pool.
 
 Merging is a loop, so the stack only grows with the depth of the split (about 20 levels for a million numbers).
 
+## Demo
+
+`./gradlew demo` starts `DemoServer`, built on the JDK's `HttpServer`, listening only on this computer. The page is
+`resources/demo/index.html`.
+
+- `/api/trace` runs a small read and sort and returns what each thread did. It uses the program's `readInto` and sort,
+  adding pauses so the threads overlap. The "without lock" mode is separate code that forces the race condition.
+- `/api/benchmark` times the sort without recording anything.
+
 ## Data
 
 `LinkedList` is a singly linked list with `push` (insert at the front) and `size`. It is not thread safe: the caller

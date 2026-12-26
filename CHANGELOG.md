@@ -12,6 +12,8 @@ All notable changes to this project are documented here. The format follows
 - Documentation in English and Portuguese, instructions for AI agents and community files.
 - CI on GitHub Actions and test timeouts.
 - Unit, integration and operating system concept tests.
+- Web demo (`./gradlew demo`).
+- Operating system concepts explained in the docs and in the demo.
 
 ### Changed
 

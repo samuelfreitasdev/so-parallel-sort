@@ -6,25 +6,37 @@ import java.util.concurrent.ForkJoinPool.ForkJoinWorkerThreadFactory
 import java.util.concurrent.RecursiveTask
 import java.util.concurrent.TimeUnit
 
+/** Told about each piece sorted or merged, by the thread that did it. Used by the demo; the timed runs have none. */
+internal fun interface SortObserver {
+    fun onStep(merged: Boolean, offset: Int, values: List<Int>)
+}
+
 class ParallelMergeSort private constructor(
     private val head: LinkedList.Node?,
     private val length: Int,
-    private val sequentialThreshold: Int
+    private val sequentialThreshold: Int,
+    private val offset: Int,
+    private val observer: SortObserver?
 ) : RecursiveTask<LinkedList.Node?>() {
 
     override fun compute(): LinkedList.Node? {
         if (length <= sequentialThreshold) {
-            return sortSequentially(head, length)
+            return sortSequentially(head, length).also { notify(merged = false, it) }
         }
 
         val half = length / 2
         val secondHalf = splitAfter(head!!, half)
 
-        val left = ParallelMergeSort(head, half, sequentialThreshold)
+        val left = ParallelMergeSort(head, half, sequentialThreshold, offset, observer)
         left.fork()
-        val right = ParallelMergeSort(secondHalf, length - half, sequentialThreshold).compute()
+        val right =
+            ParallelMergeSort(secondHalf, length - half, sequentialThreshold, offset + half, observer).compute()
 
-        return merge(left.join(), right)
+        return merge(left.join(), right).also { notify(merged = true, it) }
+    }
+
+    private fun notify(merged: Boolean, sorted: LinkedList.Node?) {
+        observer?.onStep(merged, offset, generateSequence(sorted) { it.next }.map { it.value }.toList())
     }
 
     companion object {
@@ -38,16 +50,23 @@ class ParallelMergeSort private constructor(
         fun sort(list: LinkedList, threads: Int) =
             sort(list, threads, ForkJoinPool.defaultForkJoinWorkerThreadFactory)
 
-        internal fun sort(list: LinkedList, threads: Int, factory: ForkJoinWorkerThreadFactory) {
+        internal fun sort(
+            list: LinkedList,
+            threads: Int,
+            factory: ForkJoinWorkerThreadFactory,
+            minPiece: Int = MIN_PIECE,
+            observer: SortObserver? = null
+        ) {
             if (threads <= 1) {
                 list.head = sortSequentially(list.head, list.size)
+                observer?.onStep(false, 0, list.values().toList())
                 return
             }
 
-            val threshold = maxOf(list.size / (threads * PIECES_PER_THREAD), MIN_PIECE)
+            val threshold = maxOf(list.size / (threads * PIECES_PER_THREAD), minPiece)
             val pool = newPool(threads, factory)
             try {
-                list.head = pool.invoke(ParallelMergeSort(list.head, list.size, threshold))
+                list.head = pool.invoke(ParallelMergeSort(list.head, list.size, threshold, 0, observer))
             } finally {
                 pool.shutdown()
             }

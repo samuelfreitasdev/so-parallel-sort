@@ -16,6 +16,7 @@
 | `./gradlew build` | compila e testa |
 | `./gradlew test` | roda os testes |
 | `./gradlew run` | ordena os arquivos de `input/` |
+| `./gradlew demo` | serve a demonstração em http://localhost:8765 |
 
 ## Arquivos de entrada
 
@@ -31,6 +32,7 @@ arquivo ausente encerra o programa com `FileNotFoundException`.
 | `DataReaderTest`, `DataWriterTest` | unitário | leitura, escrita e linhas inválidas |
 | `AppDataGeneratorTest` | unitário | arquivos e quantidade de números gerados |
 | `AppIntegrationTest` | integração | dos arquivos gerados à saída ordenada, e arquivo de entrada ausente |
+| `DemoTest` | demonstração | eventos gravados e respostas do servidor |
 | `OperatingSystemConceptsTest` | conceitos | exclusão mútua, condição de corrida evitada pelo lock, `join` e limite do pool de threads |
 
 Os testes gravam apenas em pastas temporárias.

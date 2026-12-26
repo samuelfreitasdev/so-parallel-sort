@@ -12,6 +12,8 @@ As mudanças relevantes do projeto ficam aqui. O formato segue o
 - Documentação em inglês e português, instruções para agentes de IA e arquivos da comunidade.
 - CI no GitHub Actions e timeouts nos testes.
 - Testes unitários, de integração e de conceitos de sistemas operacionais.
+- Demonstração web (`./gradlew demo`).
+- Conceitos de sistemas operacionais explicados nos docs e na demonstração.
 
 ### Alterado
 

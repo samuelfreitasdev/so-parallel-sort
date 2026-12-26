@@ -8,8 +8,20 @@
 Trabalho de Sistemas Operacionais: ler inteiros de vários arquivos para uma lista encadeada, ordená-la em paralelo,
 medir o tempo da ordenação com diferentes quantidades de threads e gravar o resultado em um arquivo. Feito em Kotlin.
 
+## Demonstração
+
+Uma página local que mostra a leitura com o lock (e a condição de corrida sem ele), a ordenação paralela thread por
+thread e o tempo por quantidade de threads.
+
+```bash
+./gradlew demo
+```
+
+Depois abra http://localhost:8765.
+
 ## Documentação
 
+- [Conceitos de SO](docs/os-concepts.pt-BR.md): o que é aplicado e onde
 - [Arquitetura](docs/architecture.pt-BR.md): como o programa funciona
 - [Desenvolvimento](docs/development.pt-BR.md): requisitos, comandos e testes
 - [Otimizações](docs/optimizations.pt-BR.md): o que foi corrigido e o que está pendente, com medições
