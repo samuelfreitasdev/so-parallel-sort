@@ -7,6 +7,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-25
+
 ### Added
 
 - Comparison of four ways of filling the list, in the demo and in the docs.
