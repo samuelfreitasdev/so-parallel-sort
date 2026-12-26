@@ -11,6 +11,7 @@ As mudanças relevantes do projeto ficam aqui. O formato segue o
 
 ### Adicionado
 
+- Dockerfile, Compose e Makefile.
 - Intercalação paralela, comparação com array, demonstração estática no GitHub Pages, figuras e referências.
 - Documentação em inglês e português, instruções para agentes de IA e arquivos da comunidade.
 - CI no GitHub Actions e timeouts nos testes.

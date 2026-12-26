@@ -36,6 +36,12 @@ thread and the time per thread count.
 
 Then open http://localhost:8765.
 
+With Docker and no JDK:
+
+```bash
+make up
+```
+
 ## Documentation
 
 - [Operating system concepts](docs/os-concepts.md): what is applied and where

@@ -21,6 +21,18 @@
 | `./gradlew site` | builds the static demo in `build/site` |
 | `python3 tools/figures.py` | redraws the figures of `docs/images` |
 
+## Docker and Make
+
+| Command | What it does | Needs |
+|---|---|---|
+| `make help` | lists every target | |
+| `make up` / `make down` | starts and stops the demo on http://localhost:8765 | Docker |
+| `make docker-sort` | sorts `input/` in a container, into `build/docker/output.txt` | Docker, JDK 21 for `make data` |
+| `make data` / `make run` | generates the input files and sorts them | JDK 21 |
+| `make build` / `make demo` / `make site` | compiles and tests, serves the demo, builds the static site | JDK 21 |
+
+The demo port is published only to this computer. Another port: `DEMO_PORT=9000 make up`.
+
 ## Input files
 
 One integer per line, in `input/arquivo0.txt` to `input/arquivo9.txt` (10 files). `input/` is not versioned. A missing
