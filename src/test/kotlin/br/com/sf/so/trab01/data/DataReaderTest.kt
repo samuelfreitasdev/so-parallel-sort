@@ -20,6 +20,13 @@ class DataReaderTest {
     }
 
     @Test(timeout = 5_000)
+    fun skipsBlankLinesAndSpaces() {
+        "1\n\n  2 \n\n".reader().buffered().readInto(list, lock)
+
+        assertEquals(listOf(2, 1), list.values().toList())
+    }
+
+    @Test(timeout = 5_000)
     fun closesTheReader() {
         val reader = "1\n".reader().buffered()
 

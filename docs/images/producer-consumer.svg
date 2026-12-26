@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 215" width="720" height="215" font-family="system-ui,sans-serif" font-size="14" fill="#1c1c1a" role="img">
+<title>Readers put numbers in a queue that one consumer empties</title>
+<rect width="720" height="215" fill="#fff"/>
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8z" fill="#66665f"/></marker></defs>
+<text x="20" y="28" fill="#1c1c1a" text-anchor="start" font-size="17">Producer and consumer with a bounded queue</text>
+<rect x="30" y="55" width="130" height="34" rx="6" fill="#9cc7f2"/><text x="95.0" y="77.0" text-anchor="middle">reader 0</text>
+<line x1="160" y1="72" x2="218" y2="122" stroke="#66665f" marker-end="url(#a)"/>
+<rect x="30" y="105" width="130" height="34" rx="6" fill="#a5dfb4"/><text x="95.0" y="127.0" text-anchor="middle">reader 1</text>
+<line x1="160" y1="122" x2="218" y2="122" stroke="#66665f" marker-end="url(#a)"/>
+<rect x="30" y="155" width="130" height="34" rx="6" fill="#f6cf85"/><text x="95.0" y="177.0" text-anchor="middle">reader 2</text>
+<line x1="160" y1="172" x2="218" y2="122" stroke="#66665f" marker-end="url(#a)"/>
+<rect x="222" y="106" width="45" height="34" rx="6" fill="#ecece7"/><text x="244.5" y="128.0" text-anchor="middle">42</text>
+<rect x="272" y="106" width="45" height="34" rx="6" fill="#ecece7"/><text x="294.5" y="128.0" text-anchor="middle">7</text>
+<rect x="322" y="106" width="45" height="34" rx="6" fill="#ecece7"/><text x="344.5" y="128.0" text-anchor="middle">93</text>
+<rect x="372" y="106" width="45" height="34" rx="6" fill="#ecece7"/><text x="394.5" y="128.0" text-anchor="middle">15</text>
+<rect x="422" y="106" width="45" height="34" rx="6" fill="#ecece7"/><text x="444.5" y="128.0" text-anchor="middle"></text>
+<text x="345" y="165" fill="#66665f" text-anchor="middle" font-size="14">queue: put blocks when full</text>
+<text x="345" y="185" fill="#66665f" text-anchor="middle" font-size="14">take blocks when empty</text>
+<line x1="470" y1="123" x2="505" y2="123" stroke="#66665f" marker-end="url(#a)"/>
+<rect x="510" y="106" width="90" height="34" rx="6" fill="#f2aeb4"/><text x="555.0" y="128.0" text-anchor="middle">consumer</text>
+<line x1="600" y1="123" x2="630" y2="123" stroke="#66665f" marker-end="url(#a)"/>
+<rect x="635" y="106" width="60" height="34" rx="6" fill="#ecece7"/><text x="665.0" y="128.0" text-anchor="middle">list</text>
+</svg>

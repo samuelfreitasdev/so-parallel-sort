@@ -103,7 +103,21 @@ def speedup(t):
     return svg(325, t("Time falls up to the number of cores; the array is faster", "O tempo cai até o número de núcleos; o array é mais rápido"), body)
 
 
+def producer_consumer(t):
+    body = text(20, 28, t("Producer and consumer with a bounded queue", "Produtor e consumidor com fila limitada"), size=17)
+    for i, color in enumerate([BLUE, GREEN, AMBER]):
+        y = 55 + i * 50
+        body += box(30, y, 130, 34, t("reader", "leitor") + f" {i}", color) + arrow(160, y + 17, 218, 122)
+    for i, value in enumerate(["42", "7", "93", "15", ""]):
+        body += box(222 + i * 50, 106, 45, 34, value)
+    body += text(345, 165, t("queue: put blocks when full", "fila: put bloqueia quando cheia"), MUTED, "middle")
+    body += text(345, 185, t("take blocks when empty", "take bloqueia quando vazia"), MUTED, "middle")
+    body += arrow(470, 123, 505, 123) + box(510, 106, 90, 34, t("consumer", "consumidor"), RED)
+    body += arrow(600, 123, 630, 123) + box(635, 106, 60, 34, t("list", "lista"))
+    return svg(215, t("Readers put numbers in a queue that one consumer empties", "Leitores põem números em uma fila que um consumidor esvazia"), body)
+
+
 OUT.mkdir(parents=True, exist_ok=True)
-for name, draw in (("shared-memory", shared_memory), ("race-condition", race_condition), ("fork-join", fork_join), ("speedup", speedup)):
+for name, draw in (("shared-memory", shared_memory), ("race-condition", race_condition), ("fork-join", fork_join), ("speedup", speedup), ("producer-consumer", producer_consumer)):
     for suffix, pick in (("", 0), (".pt-BR", 1)):
         (OUT / f"{name}{suffix}.svg").write_text(draw(lambda en, pt: (en, pt)[pick]))

@@ -3,7 +3,7 @@
 GRADLE := ./gradlew
 COMPOSE := docker compose
 
-.PHONY: help build test data run demo benchmark site up down logs docker-build docker-sort clean
+.PHONY: help build test data run demo benchmark jmh site up down logs docker-build docker-sort clean
 
 help: ## List the targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-14s %s\n", $$1, $$2}'
@@ -27,6 +27,9 @@ demo: ## Serve the demo on http://localhost:8765
 benchmark: ## Measure the sort and record the results
 	$(GRADLE) benchmark
 	python3 tools/figures.py
+
+jmh: ## Run the JMH benchmarks (takes a few minutes)
+	$(GRADLE) jmh
 
 site: ## Build the static demo in build/site
 	$(GRADLE) site
