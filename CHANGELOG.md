@@ -7,6 +7,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Input files in the project folder are used when present, as the assignment describes; otherwise `input/`.
+- Unused IDE files removed.
+
 ## [1.1.0] - 2026-12-25
 
 ### Added

@@ -38,16 +38,10 @@ assignment asks for a linked list, so it stays; the comparison shows what it cos
 The program now reads 10 files with 10 threads at the same time, sorts with 1, 2, 4 ... 20 threads and writes
 `output.txt`. The generator writes 10 files with exactly the number of values asked.
 
-One difference remains: the assignment places the files in the program's directory, and the code reads them from
-`input/`.
+The files are read from the program's directory, as the assignment says, or from `input/` when they are not there.
 
 ## Reading, measuring and tests: done
 
 An invalid line now stops the program, the reported time is the median of 5 sorts after a warm-up and concurrent reading
 is tested. The program keeps one lock per number; the alternatives and their times are in
 [Operating system concepts](os-concepts.md).
-
-## Build and repository
-
-- Remove the junk files `.idea/$CACHE_FILE$` and
-  `.idea/$PRODUCT_WORKSPACE_FILE$`.

@@ -42,7 +42,8 @@ A porta da demonstração é publicada apenas neste computador. Outra porta: `DE
 
 ## Arquivos de entrada
 
-Um inteiro por linha, de `input/arquivo0.txt` a `input/arquivo9.txt` (10 arquivos). `input/` não é versionada. Um
+Um inteiro por linha, de `input/arquivo0.txt` a `input/arquivo9.txt` (10 arquivos). `input/` não é versionada. Como no enunciado, arquivos colocados na própria pasta do projeto
+(`arquivo0.txt` e os demais ao lado do `build.gradle.kts`) são usados no lugar. Um
 arquivo ausente encerra o programa com `FileNotFoundException`.
 
 ## Testes

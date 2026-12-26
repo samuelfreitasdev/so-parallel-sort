@@ -56,5 +56,14 @@ class AppIntegrationTest {
         assertFalse(output.exists())
     }
 
+    @Test(timeout = 5_000)
+    fun inputFilesInTheProgramDirectoryComeBeforeTheInputFolder() {
+        assertEquals(File(folder.root, "input"), inputDirectory(folder.root))
+
+        folder.newFile("arquivo0.txt")
+
+        assertEquals(folder.root, inputDirectory(folder.root))
+    }
+
     private fun numbersIn(file: File) = file.readLines().map { it.toInt() }
 }

@@ -7,6 +7,11 @@ As mudanças relevantes do projeto ficam aqui. O formato segue o
 
 ## [Não lançado]
 
+### Alterado
+
+- Arquivos de entrada na pasta do projeto são usados quando existem, como no enunciado; senão, `input/`.
+- Arquivos soltos do IDE removidos.
+
 ## [1.1.0] - 2026-12-25
 
 ### Adicionado

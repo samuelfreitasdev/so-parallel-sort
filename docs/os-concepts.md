@@ -70,7 +70,9 @@ Ten threads insert 100,000 numbers each, already in memory, into one list. Media
 | Compare-and-set, no lock | every insertion retries until it replaces the head | 336 ms |
 
 Sharing less is what helps most. Removing the lock did not: with ten threads writing to the same spot, compare-and-set
-keeps failing and trying again, and the head of the list keeps moving between the caches of the cores.
+keeps failing and trying again. In a separate measurement it failed about 3.9 times per number with 10 threads, and
+inserting a million numbers went from 9.9 ms with one thread to 368 ms. Part of the cost is likely the head of the list
+moving between the caches of the cores.
 
 ![Times of the four ways of filling the list](images/strategies.svg)
 

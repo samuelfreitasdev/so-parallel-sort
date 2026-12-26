@@ -18,7 +18,14 @@ private val THREAD_COUNTS = listOf(1) + (2..20 step 2)
 /** Sorts per thread count: the reported time is their median. */
 private const val RUNS = 5
 
-val INPUT_DIR = File("input")
+/**
+ * The assignment places the input files in the program's directory. They are read from there when present, and
+ * otherwise from input/, where `make data` writes them.
+ */
+internal fun inputDirectory(programDirectory: File = File(".")): File =
+    if (File(programDirectory, "arquivo0.txt").isFile) programDirectory else File(programDirectory, "input")
+
+val INPUT_DIR = inputDirectory()
 
 fun inputFile(index: Int, directory: File = INPUT_DIR) = File(directory, "arquivo$index.txt")
 
